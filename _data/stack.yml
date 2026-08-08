@@ -1,0 +1,21 @@
+eyebrow: Tech
+title: What I build with
+lede: >-
+  Deliberately short. These are the things I&rsquo;ve made architectural decisions about
+  in production &mdash; not everything I&rsquo;ve touched.
+
+groups:
+  - heading: AI &amp; agent systems
+    items: [LangGraph, LangChain, MCP, OpenAI, Anthropic, Pinecone, RAG pipelines, Agent orchestration, Evals]
+  - heading: Languages &amp; frameworks
+    items: [Java, Spring Boot, Apache Camel, Python, Node.js, React]
+  - heading: Data &amp; messaging
+    items: [MySQL, PostgreSQL, MongoDB, Kafka, Redis]
+  - heading: Platform &amp; operations
+    items: [AWS, Docker, Splunk, Superset]
+  - heading: Security &amp; API
+    items: [OAuth 2.0, RBAC, Rate limiting, REST API design]
+  - heading: Architecture
+    items: [Event-driven design, Idempotency patterns, Multi-tenancy, Observability]
+  - heading: Domain
+    items: [Subscription billing, Accounts receivable, NetSuite]

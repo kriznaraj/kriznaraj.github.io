@@ -1,484 +1,185 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+layout: default
+---
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{%- assign p = site.data.profile -%}
 
-    <title>Krishnaraj Venkatesan | Principal Engineer | GenAI · SaaS Platforms · Ex-Founder @ Revmonk | Building at Chargebee</title>
-    <meta name="description"
-        content="Principal Engineer with 12+ years building scalable SaaS platforms, AI-native systems, and developer infrastructure. Architect behind Chargebee Copilot, ERP frameworks, and real-time lead intelligence platforms." />
+<!-- ================================================================= hero -->
+<header class="hero">
+    <div class="container">
+        <p class="hero__status">{{ p.status_badge }}</p>
 
+        <h1 class="hero__name">{{ p.name }}</h1>
 
-    <!-- SEO & Social Preview -->
-    <meta property="og:title" content="Krishnaraj Venkatesan | Principal Engineer | GenAI · SaaS Platforms · Ex-Founder @ Revmonk | Building at Chargebee" />
-    <meta property="og:description" content="Principal Engineer with 12+ years building scalable SaaS platforms, AI-native systems, and developer infrastructure. Architect behind Chargebee Copilot, ERP frameworks, and real-time lead intelligence platforms." />
-    <meta property="og:image" content="https://yourdomain.com/preview.jpg" />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.ico" />
+        <p class="hero__role">{{ p.intro_html }}</p>
 
-    <!-- FontAwesome -->
-    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
-    <script src="https://kit.fontawesome.com/f1be2e9577.js" crossorigin="anonymous"></script>
+        {%- if p.scope_html %}
+        <p class="hero__scope">{{ p.scope_html }}</p>
+        {%- endif %}
 
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 1rem;
-            max-width: 1000px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-        }
+        <p class="hero__meta">
+            {% for item in p.meta %}<span>{{ item }}</span>{% endfor %}
+        </p>
 
-        header,
-        nav,
-        footer {
-            background-color: #24292e;
-            color: white;
-            text-align: center;
-        }
-
-        header {
-            padding: 1rem 0 0.2rem;
-        }
-
-        nav {
-            padding: 0.5rem 0;
-        }
-
-        nav a {
-            color: white;
-            margin: 0 1rem;
-            text-decoration: none;
-        }
-
-        nav a i {
-            font-size: 1.2rem;
-            vertical-align: middle;
-        }
-
-        nav a:hover {
-            color: #61dafb;
-        }
-
-        section {
-            margin: 1.5rem 0;
-        }
-
-        footer {
-            padding: 1rem 0;
-        }
-
-        .card {
-            background-color: white;
-            border: 1px solid #e1e4e8;
-            border-radius: 8px;
-            padding: 1.5rem;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .card:hover {
-            transform: scale(1.02);
-        }
-
-        .card h3 {
-            color: #24292e;
-        }
-
-        .social-icons a {
-            color: #888;
-            margin: 0 10px;
-            font-size: 1.5rem;
-        }
-
-        .social-icons a:hover {
-            color: #61dafb;
-        }
-
-        .resume-download {
-            display: block;
-            margin: 1rem 0;
-            text-align: center;
-        }
-
-        .resume-download a {
-            background-color: #24292e;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .resume-download a:hover {
-            background-color: #444;
-            color: #61dafb;
-        }
-    </style>
-</head>
-
-<body>
-    <header>
-        <h1>Krishnaraj Venkatesan</h1>
-        <h2 class="sr-only">Principal Engineer — Krishnaraj Venkatesan Portfolio</h2>
-        <p>Principal Engineer | GenAI · SaaS Platforms · Ex-Founder @ Revmonk | Building at Chargebee</p>
-    </header>
-
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#highlights">Highlights</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#talks">Talks & Blog</a>
-        <a href="#contact">Contact</a>
-        <a href="https://drive.google.com/file/d/1ktgaR9mjO_AHbRfZvQjag7m08FyJlyn9/view?usp=sharing" target="_blank"
-            aria-label="Download Resume" title="Download Resume (PDF)">
-            <i class="fas fa-file-download"></i>
-        </a>
-    </nav>
-    <section id="about">
-        <div class="card">
-            <h2>About Me</h2>
-            <p>
-                I’m a Senior Lead Software Engineer at <strong>Chargebee</strong> with 12+ years of experience spanning
-                full-stack product development, distributed systems, and GenAI-based platform architecture. I build
-                resilient infrastructure, intuitive developer tools, and intelligent systems that drive outcomes for
-                global SaaS platforms.
-            </p>
-
-            <p>
-                My work blends architectural depth with hands-on execution—from frontend frameworks and backend
-                orchestration to observability, multi-region scaling, and AI-first platforms. I’ve led major initiatives
-                like ERP integration frameworks, async job engines, and LLM-powered assistants.
-            </p>
-
-            <p>
-                At Chargebee, I architected and own <strong>Chargebee Copilot</strong>, an AI-native assistant that
-                automates billing and support workflows. It integrates <strong>OpenAI</strong>,
-                <strong>Anthropic</strong>, <strong>LangGraph</strong>, <strong>LangChain</strong>,
-                <strong>Pinecone</strong>, and <strong>Langfuse</strong> to deliver contextual, agent-driven RAG
-                pipelines. The result: <strong>30% reduction in ticket inflow</strong> and <strong>50% faster first
-                    response times</strong>.
-            </p>
-
-            <p>
-                I also led the architecture for our <strong>ERP & CRM Integration Platform</strong>, reducing
-                development effort by <strong>80%</strong> and enabling 10+ connector rollouts (including
-                <strong>NetSuite</strong>, <strong>QuickBooks</strong>, <strong>ZohoCRM</strong>, and
-                <strong>HubSpot</strong>). I bring deep domain expertise in <strong>Accounts Receivables and billing
-                    automation</strong>, especially within NetSuite ecosystems.
-            </p>
-
-            <p>
-                I operate at the intersection of platform engineering, AI product thinking, and developer
-                experience—taking 0→1 ownership of complex systems with clarity, empathy, and execution rigor.
-            </p>
-
-            <p>
-                Outside of Chargebee, I co-founded <strong><a href="https://revmonk.io" target="_blank"
-                        rel="noopener">Revmonk</a></strong>—a real-time lead intelligence tool that enriched high-intent
-                web traffic and triggered auto-personalized outreach for marketing teams. I owned the entire stack
-                (tracking, enrichment, orchestration, campaigns). We onboarded 50+ trial users and 2 paying customers
-                before sunsetting due to operational costs—sharpening my product instincts and founder mindset.
-            </p>
-
-            <p>
-                I also contribute as a <strong>mentor within my company</strong>, a <strong>volunteer with CEG alumni
-                    network</strong>, and a <strong>tech advisor to early-stage startups</strong> in my network. I’m
-                part of the <strong>API Review Council</strong> and <strong>engineering hiring committee</strong> at
-                Chargebee.
-            </p>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="{{ p.portfolio_url }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
+                </svg>
+                Read the case studies
+            </a>
+            <a class="btn" href="{{ p.resume_url }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                R&eacute;sum&eacute;
+            </a>
+            <a class="btn" href="{{ p.links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="{{ p.links.github }}" target="_blank" rel="noopener">GitHub</a>
         </div>
-    </section>
-    <section id="highlights">
-        <div class="card">
-            <h2>Career Highlights</h2>
-            <ul>
-                <li>🧩 <strong>12+ years of experience</strong> across full-stack, platform, and AI engineering, with
-                    deep SaaS domain expertise in billing, integrations, and developer tools</li>
-                <li>🧠 <strong>Led architecture and end-to-end build of Chargebee Copilot</strong>, a GenAI-native
-                    assistant that reduced support ticket volume by 30% and accelerated first response time by 50%</li>
-                <li>⚙️ <strong>Architected high-scale infrastructure</strong> for async processing (50M+ ops/day),
-                    plugin-based integrations, and multi-region data migration</li>
-                <li>🔌 <strong>Built 10+ ERP & CRM connectors</strong> (NetSuite, QuickBooks, ZohoCRM, HubSpot) through
-                    a reusable platform; reduced integration dev effort by 80%</li>
-                <li>🚀 <strong>Co-founded and engineered Revmonk</strong>, a lead intelligence platform with real-time
-                    visitor tracking and automated outreach workflows</li>
-                <li>📚 <strong>Core contributor to Chargebee’s API Review Council</strong> and engineering hiring
-                    panels; provide peer mentorship and cross-team guidance on system design</li>
-            </ul>
+
+        <div class="stats">
+            {% for stat in p.stats %}
+            <div class="stat">
+                <span class="stat__value">{{ stat.value }}</span>
+                <span class="stat__label">{{ stat.label }}</span>
+            </div>
+            {% endfor %}
         </div>
-    </section>
+    </div>
+</header>
 
+<!-- ================================================================== now -->
+{%- assign now = site.data.now -%}
+<section class="section" id="now">
+    <div class="container">
+        <p class="section__eyebrow">{{ now.eyebrow }}</p>
+        <h2 class="section__title">{{ now.title }}</h2>
+        <p class="section__lede">{{ now.lede }}</p>
 
-    <section id="skills">
-        <div class="card">
-            <h2>Tech Stack Highlights</h2>
-            <ul>
-                <li><strong>LLM & AI Systems:</strong> Architected and productionized AI-native workflows using
-                    <strong>LangGraph</strong>, <strong>LangChain</strong>, <strong>OpenAI</strong>,
-                    <strong>Anthropic</strong>, <strong>Pinecone</strong>, <strong>Langfuse</strong>, and advanced
-                    <strong>RAG pipelines</strong>
-                </li>
-
-                <li><strong>Search & Retrieval Infrastructure:</strong> Designed and tuned vector search systems using
-                    <strong>Pinecone</strong>, <strong>semantic embeddings</strong> with
-                    contextual relevance
-                </li>
-
-                <li><strong>Platform Engineering:</strong> Led full-cycle architecture and delivery using
-                    <strong>Java</strong>, <strong>Spring Boot</strong>, <strong>Node.js</strong>,
-                    <strong>Python</strong>, <strong>.NET</strong>, <strong>React</strong>, <strong>Next.js</strong>,
-                    and <strong>NestJS</strong>; focused on modular APIs, developer experience, and platform consistency
-                </li>
-
-                <li><strong>Cloud & Infrastructure:</strong> Deployed and scaled distributed systems on
-                    <strong>AWS</strong> (Lambda, S3, RDS, CloudFront, Route53, ECS), and Vercel
-                </li>
-
-                <li><strong>Databases & Caching:</strong> Architected systems using <strong>MySQL</strong>,
-                    <strong>PostgreSQL</strong>, <strong>MongoDB</strong>, and <strong>Redis</strong>
-                </li>
-
-                <li><strong>Platform Practices:</strong> Advocated and implemented best practices around
-                    <strong>Observability, Scalable Microservices, Event-driven
-                        Architectures,</strong> and <strong> Idempotency Patterns</strong>
-                </li>
-            </ul>
-
-
+        <div class="grid grid--2">
+            {% for card in now.cards %}{% include card.html card=card %}{% endfor %}
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="experience">
-        <div class="card">
-            <h2>Experience</h2>
+<!-- ================================================================= work -->
+{%- assign work = site.data.work -%}
+<section class="section" id="work">
+    <div class="container">
+        <p class="section__eyebrow">{{ work.eyebrow }}</p>
+        <h2 class="section__title">{{ work.title }}</h2>
+        <p class="section__lede">{{ work.lede_html }}</p>
 
-            <h3>Senior Lead Software Engineer – Chargebee</h3>
-            <p><em>Sep 2017 – Present | Chennai, India</em></p>
+        <div class="grid grid--2">
+            {% for card in work.cards %}{% include card.html card=card %}{% endfor %}
+        </div>
 
-            <ul>
-                <li><strong>Led architecture and end-to-end development of <em>Chargebee Copilot</em></strong>, a
-                    GenAI-powered assistant that automates billing workflows and customer support using OpenAI and
-                    Anthropic models. Designed modular agents and scalable RAG pipelines with LangGraph, LangChain,
-                    Pinecone, and Langfuse. Resulted in a <strong>30% reduction in ticket inflow</strong> and
-                    <strong>50% faster first-response time</strong>.
-                </li>
+        <div class="subsection">
+            <h3 class="subsection__title">{{ work.side_title }}</h3>
+            <p class="section__lede">{{ work.side_lede }}</p>
+        </div>
 
-                <li><strong>Architected a distributed job processing framework</strong> capable of handling
-                    <strong>50M+ async operations/day</strong>, with built-in idempotency, retry logic, telemetry,
-                    and alerting. Significantly improved system reliability and debugging efficiency for platform
-                    teams.
-                </li>
+        <div class="grid grid--3">
+            {% for card in work.side %}{% include card.html card=card level=4 %}{% endfor %}
+        </div>
+    </div>
+</section>
 
-                <li><strong>Designed and led the ERP & CRM integration platform</strong> using a plugin-based
-                    architecture that standardized data flows with systems like <strong>NetSuite</strong>,
-                    <strong>QuickBooks</strong>, <strong>ZohoCRM</strong>, and <strong>HubSpot</strong>. Reduced
-                    integration development effort by <strong>80%</strong> and successfully onboarded <strong>10+
-                        connectors</strong> across accounting and CRM domains. Acted as <strong>subject matter
-                        expert in NetSuite AR flow</strong> and helped align system design with downstream finance
-                    processes.
-                </li>
+<!-- =========================================================== experience -->
+{%- assign xp = site.data.experience -%}
+<section class="section" id="experience">
+    <div class="container">
+        <p class="section__eyebrow">{{ xp.eyebrow }}</p>
+        <h2 class="section__title">{{ xp.title }}</h2>
 
-                <li><strong>Led the design and execution of a global schema migration</strong> project to unify and
-                    replicate common customer/account data across geographically distributed regions spanning
-                    multiple shards. Improved data consistency, isolation, and regional failover support across the
-                    platform.</li>
-
-                <li><strong>Built developer-facing reconciliation tools</strong> (including Chrome extensions) to
-                    help finance users validate and sync invoice data at scale. Improved internal efficiency and
-                    reduced manual verification errors.</li>
-
-                <li><strong>Served as core member of Chargebee’s API Review Council</strong>, driving consistency,
-                    backward compatibility, and governance across all public and internal APIs.</li>
-
-                <li><strong>Active contributor to engineering hiring and mentorship</strong>. Participated in
-                    senior-level hiring panels and coached engineers transitioning into platform and AI-focused
-                    roles.</li>
-            </ul>
-
-
-
-            </article>
-
-            <article>
-                <h3>Senior Software Developer – Travel Republic</h3>
-                <p><em>Sep 2014 – Aug 2017 | Bangalore, India</em></p>
-
-                <ul>
-                    <li><strong>Developed and maintained backend microservices</strong> powering flight and hotel
-                        bookings for one of the UK’s largest travel platforms; focused on reliability and multi-service
-                        coordination.</li>
-
-                    <li><strong>Owned the manage-bookings and user dashboard modules</strong>, driving improvements in
-                        performance and UX.</li>
-
-                    <li><strong>Contributed to the platform’s service modernization</strong> initiative by migrating
-                        legacy APIs to REST-based services and introducing structured logging and error telemetry.</li>
+        <ol class="timeline">
+            {% for role in xp.roles %}
+            <li{% if role.current %} class="is-current"{% endif %}>
+                <h3 class="role__title">
+                    {{ role.title }} &middot; <span class="role__org">{{ role.org }}</span>
+                </h3>
+                <p class="role__meta">{{ role.period }} &middot; {{ role.location }}</p>
+                <ul class="role__list">
+                    {% for bullet in role.bullets %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
                 </ul>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
 
-            </article>
+<!-- ================================================================ stack -->
+{%- assign stack = site.data.stack -%}
+<section class="section" id="stack">
+    <div class="container">
+        <p class="section__eyebrow">{{ stack.eyebrow }}</p>
+        <h2 class="section__title">{{ stack.title }}</h2>
+        <p class="section__lede">{{ stack.lede }}</p>
 
-            <article>
-
-                <h3>Software Engineer – Bally Technologies</h3>
-                <p><em>Feb 2013 – Sep 2014 | Bangalore, India</em></p>
-
-                <ul>
-                    <li><strong>Built reusable WPF components and UI libraries</strong> for enterprise-scale casino
-                        platforms, enabling consistent visual interfaces across multiple products</li>
-
-                    <li><strong>Developed internal marketing apps and voucher distribution tools</strong> used by
-                        operations teams across regional casinos in the US and APAC</li>
+        <div class="stack">
+            {% for group in stack.groups %}
+            <div class="stack__group">
+                <h3 class="stack__heading">{{ group.heading }}</h3>
+                <ul class="tags">
+                    {% for item in group.items %}<li class="tag">{{ item }}</li>{% endfor %}
                 </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 
+<!-- ============================================================ education -->
+{%- assign edu = site.data.education -%}
+<section class="section" id="education">
+    <div class="container">
+        <p class="section__eyebrow">{{ edu.eyebrow }}</p>
+        <h2 class="section__title">{{ edu.title }}</h2>
+
+        <div class="grid grid--2">
+            <article class="card">
+                <p class="card__kicker">Education</p>
+                <h3 class="card__title">{{ edu.school }}</h3>
+                {% if edu.degree != "" %}
+                <p class="card__body"><strong>{{ edu.degree }}</strong>{% if edu.graduation_year != "" %} &middot; {{ edu.graduation_year }}{% endif %}</p>
+                {% endif %}
+                {% for para in edu.paragraphs %}
+                <p class="card__body">{{ para }}</p>
+                {% endfor %}
+            </article>
+
+            <article class="card">
+                <p class="card__kicker">Recognition &amp; service</p>
+                <h3 class="card__title">{{ edu.recognition_title }}</h3>
+                <ul>
+                    {% for item in edu.recognition %}<li>{{ item }}</li>{% endfor %}
+                </ul>
             </article>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="projects">
-        <div class="card">
-            <h2>Featured Projects</h2>
+<!-- ============================================================== contact -->
+<section class="section" id="contact">
+    <div class="container">
+        <p class="section__eyebrow">Contact</p>
+        <h2 class="section__title">Let&rsquo;s talk</h2>
 
-            <h3>🧠 AI & LLM Systems</h3>
-            <ul>
-                <li>
-                    <strong>Chargebee Copilot</strong> – <em>Lead Architect, AI Platform Team</em><br />
-                    Designed and led architecture for Chargebee’s GenAI-native assistant using
-                    <strong>LangGraph</strong>, <strong>LangChain</strong>, <strong>OpenAI</strong>,
-                    <strong>Anthropic</strong>, and <strong>Pinecone</strong>. Delivered modular RAG pipelines and
-                    custom agents mapped to billing primitives. <strong>Reduced ticket inflow by 30%</strong> and
-                    improved <strong>first-response time by 50%</strong>.
-                </li>
-
-                <li>
-                    <strong>MeetBee</strong> – <em>Side Project</em><br />
-                    Built an AI meeting assistant using <strong>Azure</strong>, <strong>OpenAI</strong>, and Chrome
-                    APIs. Automatically generated meeting summaries, reminders, and notes via calendar integration.
-                    Designed for lightweight Chrome-based productivity.
-                </li>
-            </ul>
-
-            <h3>⚙️ Platform Engineering & Infrastructure</h3>
-            <ul>
-                <li>
-                    <strong>Job Framework</strong> – <em>Core Platform Team</em><br />
-                    Architected a distributed task processing engine that handles <strong>50M+ async
-                        operations/day</strong>. Implemented retries, idempotency, observability, and alerting across
-                    job types including invoice generation, sync engines, and notifications.
-                </li>
-
-                <li>
-                    <strong>Common Schema Migration</strong> – <em>Core Platform Team</em><br />
-                    Led multi-region data migration of shared customer/account schema across geo-distributed shards.
-                    Improved isolation, resilience, and failover preparedness across production workloads.
-                </li>
-            </ul>
-
-            <h3>🔌 Integration Platforms</h3>
-            <ul>
-                <li>
-                    <strong>Catalyst</strong> – <em>ERP Integration Initiative</em><br />
-                    Designed a plugin-based framework to integrate Chargebee with tools like <strong>NetSuite</strong>,
-                    <strong>QuickBooks</strong>, <strong>ZohoCRM</strong>, and <strong>HubSpot</strong>. Reduced
-                    integration development effort by <strong>80%</strong> and launched <strong>10+ connectors</strong>.
-                    Acted as <strong>NetSuite AR domain expert</strong> across finance and engineering.
-                </li>
-
-                <li>
-                    <strong>Chrome Reconciliation Tool</strong> – <em>Integrations Platform</em><br />
-                    Built Chrome-based extensions to help finance teams validate and sync invoice data across
-                    third-party systems. Improved data accuracy, reduced manual reconciliation time, and enhanced
-                    operational confidence during audits.
-                </li>
-            </ul>
-
-            <h3>🚀 Startup & Product Experiments</h3>
-            <ul>
-                <li>
-                    <strong><a href="https://revmonk.io" target="_blank" rel="noopener">Revmonk</a></strong> –
-                    <em>Co-founder & Engineering Lead</em><br />
-                    Built a real-time lead intelligence and outreach automation tool for marketers. Architected the full
-                    stack using <strong>AWS</strong>, <strong>Supabase</strong>, <strong>PostgreSQL</strong>, and
-                    <strong>SendGrid</strong>. Enriched high-intent web visitors and auto-triggered personalized email
-                    campaigns. Onboarded <strong>50+ trial users</strong> and acquired <strong>2 paying
-                        customers</strong> before sunsetting due to ops costs.
-                </li>
-
-                <li>
-                    <strong>K JSON Lint</strong> – <em>Chrome Extension</em><br />
-                    Lightweight formatter and validator for JSON payloads. Designed for developers debugging API
-                    responses inside the browser.
-                </li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="talks">
-        <div class="card">
-            <h2>Talks & Blog</h2>
-            <ul>
-                <li>
-                    <strong>🎙️ Webinar – </strong> <a
-                        href="https://www.linkedin.com/posts/chargebee_subscription-management-feeling-stuck-in-activity-7320964094159728640-Fcvn"
-                        target="_blank">Behind Chargebee Copilot</a> - Presented architecture and GenAI foundations of
-                    Copilot.
-
-                </li>
-                <li>
-                    <strong>🧠 Internal Brown Bag – Idempotency & Async Jobs</strong>
-                    Led a session on job reliability, retries, and platform-scale idempotency patterns.
-                </li>
-                <li>
-                    <strong>✍️ Blog – </strong><a href="https://krishnaraj.hashnode.dev" target="_blank">Tech articles
-                        on platform engineering</a>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-
-    <section id="contact">
-        <div class="card">
-            <h2>Contact</h2>
-
-            <p>
-                <strong>Let’s connect.</strong> I’m open to Staff or Principal Engineering opportunities focused on
-                platform architecture, AI systems, and developer infrastructure. I also collaborate on podcasts, panels,
-                and advisory roles for early-stage startups.
-            </p>
-
-            <p>
-                <strong>Email:</strong> <a href="mailto:krishnarajsiva@gmail.com">krishnarajsiva@gmail.com</a><br />
-                <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/kriznaraj"
-                    target="_blank">linkedin.com/in/kriznaraj</a><br />
-                <strong>GitHub:</strong> <a href="https://github.com/kriznaraj" target="_blank">github.com/kriznaraj</a>
-            </p>
-
-            <div class="social-icons">
-                <a href="https://linkedin.com/in/kriznaraj" target="_blank" aria-label="LinkedIn"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/kriznaraj" target="_blank" aria-label="GitHub"><i
-                        class="fab fa-github"></i></a>
-                <a href="https://twitter.com/kriznaraj" target="_blank" aria-label="Twitter"><i
-                        class="fab fa-twitter"></i></a>
-                <a href="https://medium.com/@krishnaraj" target="_blank" aria-label="Medium"><i
-                        class="fab fa-medium"></i></a>
-                <a href="https://krishnaraj.hashnode.dev/" target="_blank" aria-label="Hashnode"><i
-                        class="fa-brands fa-hashnode"></i></a>
+        <div class="callout">
+            <p class="callout__body">{{ p.contact_html }}</p>
+            {%- if p.contact_secondary_html %}
+            <p class="callout__body">{{ p.contact_secondary_html }}</p>
+            {%- endif %}
+            <div class="hero__actions callout__actions">
+                <a class="btn btn--primary" href="mailto:{{ p.email }}">{{ p.email }}</a>
+                <a class="btn" href="{{ p.links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href="{{ p.links.github }}" target="_blank" rel="noopener">GitHub</a>
             </div>
         </div>
-    </section>
-
-    <footer>
-        <p>© 2025 Krishnaraj Venkatesan</p>
-    </footer>
-</body>
-
-</html>
+    </div>
+</section>

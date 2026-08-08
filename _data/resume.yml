@@ -1,0 +1,32 @@
+# Résumé-only copy. Everything else on /resume/ is pulled from profile.yml,
+# experience.yml and education.yml so the résumé cannot drift from the site.
+
+headline: AI Platforms &amp; Distributed Systems
+
+summary: >-
+  Staff Engineer with 13+ years building AI platforms, distributed systems and billing
+  infrastructure. I set technical direction across Chargebee&rsquo;s AI org and architect
+  for its 8-engineer platform team, with six product teams building on what we ship.
+  Architect of Chargebee Copilot &mdash; now a fully autonomous agent system resolving
+  L2+ support tickets &mdash; and of the MCP server that took the platform to merchants,
+  adopted by 100+ live sites. Earlier, architected a job framework running
+  40M+ jobs/day, which Chargebee&rsquo;s core billing still runs on. Currently own Billing
+  Desk, an AI-first receivables product.
+
+stack: >-
+  Java, Spring Boot, Python, Node.js, React &middot; LangGraph, LangChain, MCP, RAG,
+  agent orchestration, evals &middot; Kafka, MySQL, PostgreSQL, MongoDB, Redis &middot;
+  AWS, Docker, Splunk &middot; OAuth 2.0, RBAC, REST API design &middot; event-driven
+  architecture, idempotency, multi-tenancy, observability
+
+projects:
+  - >-
+    <b>Illam</b> &mdash; home management app (expenses, investments, documents and
+    reminders), built and shipped end-to-end; in private beta at illam.co.in.
+  - >-
+    <b>BumbleB</b> &mdash; operations app built pro bono for an NGO: task and employee
+    management, teaching and project coordination.
+  - >-
+    <b>Revmonk</b> &mdash; co-founded a real-time lead intelligence platform on AWS,
+    Supabase, PostgreSQL and SendGrid. Owned the full stack; reached 50+ trial users and
+    2 paying customers before sunsetting on operating cost.

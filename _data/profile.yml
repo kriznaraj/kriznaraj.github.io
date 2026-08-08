@@ -1,0 +1,60 @@
+name: Krishnaraj Venkatesan
+job_title: Staff Engineer
+company: Chargebee
+status_badge: Staff Engineer at Chargebee
+city: Chennai
+country_code: IN
+email: krishnarajsiva@gmail.com
+resume_url: /resume/
+portfolio_url: /engineering-portfolio/
+
+links:
+  linkedin: https://linkedin.com/in/kriznaraj
+  github: https://github.com/kriznaraj
+
+nav:
+  - { label: Now,        href: "#now" }
+  - { label: Foundations, href: "#work" }
+  - { label: Experience, href: "#experience" }
+  - { label: Stack,      href: "#stack" }
+  - { label: Contact,    href: "#contact" }
+
+# Rendered as raw HTML.
+intro_html: >-
+  I build <strong>AI platforms</strong>, <strong>distributed systems</strong> and the
+  <strong>billing infrastructure</strong> underneath them &mdash; from a job framework
+  running tens of millions of operations a day, to the autonomous agent platform that
+  resolves Chargebee&rsquo;s L2+ support queries and now ships to merchants as an
+  MCP server.
+
+scope_html: >-
+  I set technical direction across Chargebee&rsquo;s AI org and architect for its
+  <strong>8-engineer platform team</strong>. Six product teams &mdash; support,
+  onboarding, billing, integrations, receivables and docs &mdash; build on what we ship.
+  I also own <strong>Receivables end to end</strong> with a team of four, working toward
+  a fully autonomous collections agent.
+
+meta:
+  - Chennai, India
+  - 13+ years in engineering
+  - Ex-Founder, Revmonk
+
+stats:
+  - value: "40M+"
+    label: Billing jobs/day on the framework I architected
+  - value: "30%"
+    label: Support ticket inflow removed by Copilot
+  - value: "100+"
+    label: Live sites running on our MCP server
+  - value: "6"
+    label: Product teams building on the AI platform
+
+contact_html: >-
+  I&rsquo;m open to <strong>Principal and Staff+ engineering roles</strong> where the
+  work is platform architecture, AI systems and developer infrastructure at scale.
+
+contact_secondary_html: >-
+  I also enjoy <strong>mentoring engineers</strong> moving into platform and AI work,
+  <strong>talking about AI systems</strong> with teams figuring them out, and swapping
+  notes with early-stage founders &mdash; along with podcasts and panels. Always happy
+  to have those conversations.

@@ -1,0 +1,24 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.data.profile.name | jsonify }},
+  "jobTitle": {{ site.data.profile.job_title | jsonify }},
+  "worksFor": { "@type": "Organization", "name": {{ site.data.profile.company | jsonify }} },
+  "url": {{ site.url | jsonify }},
+  "email": {{ site.data.profile.email | prepend: "mailto:" | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ site.data.profile.city | jsonify }},
+    "addressCountry": {{ site.data.profile.country_code | jsonify }}
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": {{ site.data.education.school | jsonify }}
+  },
+  "sameAs": [
+    {{ site.data.profile.links.linkedin | jsonify }},
+    {{ site.data.profile.links.github | jsonify }}
+  ]
+}
+</script>

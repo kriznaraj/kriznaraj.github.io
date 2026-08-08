@@ -1,0 +1,26 @@
+# Contents rail for /engineering-portfolio/.
+# `anchor` must match the heading ID kramdown generates from each `## ` heading
+# in engineering-portfolio/index.md. With the GFM parser the leading number is
+# kept, punctuation is stripped, and spaces become hyphens — so
+#   "## 1. Chargebee AI Platform & Backstage"
+# becomes
+#   1-chargebee-ai-platform--backstage      (note the double hyphen where & was)
+# Change a heading and you must change the anchor here to match.
+
+- label: Chargebee AI Platform &amp; Backstage
+  anchor: 1-chargebee-ai-platform--backstage
+
+- label: Chargebee Copilot
+  anchor: 2-chargebee-copilot--autonomous-agent-system
+
+- label: AI-First Accounts Receivable
+  anchor: 3-ai-first-accounts-receivable
+
+- label: Jobs Framework
+  anchor: 4-chargebee-jobs-framework--distributed-job-processing
+
+- label: Catalyst Sync Framework
+  anchor: 5-catalyst-sync-framework--unified-integration-platform
+
+- label: Revmonk
+  anchor: 6-revmonk--startup-lead-intelligence-platform

@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- comment -%}
+  Long-form markdown pages (the case studies). Wraps the rendered Markdown in the
+  page header, a contents rail driven by _data/casestudies.yml, and .prose styling.
+{%- endcomment -%}
+
+<header class="portfolio-header">
+    <div class="container container--prose">
+        <h1 class="portfolio-title">{{ page.heading | default: page.title }}</h1>
+        {%- if page.tagline %}
+        <p class="portfolio-tagline">{{ page.tagline }}</p>
+        {%- endif %}
+    </div>
+</header>
+
+<div class="container container--prose">
+    {%- if page.toc and site.data.casestudies %}
+    <nav class="toc" aria-label="Contents">
+        <p class="toc__heading">{{ page.toc_heading | default: "Contents" }}</p>
+        <ol>
+            {%- for item in site.data.casestudies %}
+            <li><a href="#{{ item.anchor }}">{{ item.label }}</a></li>
+            {%- endfor %}
+        </ol>
+    </nav>
+    {%- endif %}
+
+    <div class="prose">
+        {{ content }}
+    </div>
+</div>

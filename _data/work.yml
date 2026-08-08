@@ -1,0 +1,71 @@
+eyebrow: Foundations
+title: The systems underneath
+lede_html: >-
+  Earlier platform work that the current AI systems are built on. Each is written up in
+  depth &mdash; problem, architecture, scale and my actual role &mdash; in the
+  <a href="/engineering-portfolio/">case studies</a>.
+
+cards:
+  - kicker: "Platform engineering · 2021–22"
+    title: Distributed Jobs Framework
+    url: "/engineering-portfolio/#4-chargebee-jobs-framework--distributed-job-processing"
+    paragraphs:
+      - >-
+        The job framework <strong>Chargebee&rsquo;s core billing runs on</strong> &mdash; subscriptions, invoicing, renewals and dunning &mdash; at <strong>40M+ jobs/day</strong>, with
+        no Kafka or SQS in the path &mdash; job picker, executor, throttler and config
+        manager, with multi-tenant isolation and fairness. Average execution under 1.5s;
+        95% under 3s. Later cut queue wait time <strong>40&ndash;60%</strong> by instrumenting
+        pick-up delay separately from execution, and built a <strong>separate job system
+        for agent inference</strong> &mdash; 1M+/day &mdash; so model-provider latency can
+        never contend with billing.
+    tags: [Idempotency, Throttling, SLA alerting, Splunk]
+
+  - kicker: "Integration platform · 2020"
+    title: Catalyst Sync Framework
+    url: "/engineering-portfolio/#5-catalyst-sync-framework--unified-integration-platform"
+    paragraphs:
+      - >-
+        A plugin-based integration platform that standardised data flow to NetSuite,
+        QuickBooks, ZohoCRM and HubSpot. Cut integration development effort by
+        <strong>80%</strong> and shipped <strong>10+ connectors</strong>. I acted as the
+        NetSuite AR domain expert across finance and engineering.
+    tags: [Apache Camel, Java, Plugin architecture]
+
+  - kicker: "Data infrastructure · 2023"
+    title: Common Schema Migration
+    paragraphs:
+      - >-
+        Led a global schema migration unifying and replicating shared customer and account
+        data across geo-distributed shards &mdash; improving consistency, isolation and
+        regional failover readiness across production.
+    tags: [Sharding, Multi-region, Zero-downtime migration]
+
+side_title: Outside work
+side_lede: Things I build on my own time.
+
+side:
+  - kicker: "Product · private beta"
+    title: Illam
+    paragraphs:
+      - >-
+        A home management app, built and shipped end-to-end at
+        <strong>illam.co.in</strong> &mdash; expense management, investment tracking, and
+        a home of record for important documents, reminders and events. Currently in
+        private beta behind sign-in.
+
+  - kicker: "Pro bono · NGO"
+    title: BumbleB
+    paragraphs:
+      - >-
+        An operations app built for an NGO &mdash; daily task and employee management,
+        plus teaching and project tracking and coordination for their team. Runs behind
+        their team sign-in.
+
+  - kicker: "Startup · co-founder, sunset"
+    title: Revmonk
+    paragraphs:
+      - >-
+        Co-founded a real-time lead intelligence platform &mdash; visitor tracking,
+        enrichment and automated outreach, on AWS, Supabase, PostgreSQL and SendGrid. I
+        owned the whole stack. Reached 50+ trial users and 2 paying customers before we
+        sunset it on operating cost.

@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{%- comment -%}
+  Print-first résumé. Reads the same _data files as the rest of the site, so it
+  can never drift from the profile page. Print or "Save as PDF" from the browser
+  to produce the PDF — @page and .resume print rules below target two A4 pages.
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign xp = site.data.experience -%}
+{%- assign edu = site.data.education -%}
+{%- assign r = site.data.resume -%}
+
+<div class="resume-bar">
+    <div class="container container--resume resume-bar__inner">
+        <p>This page is formatted to print. Use your browser&rsquo;s Print &rarr; Save as PDF.</p>
+        <button type="button" class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+</div>
+
+<article class="resume">
+
+    <header class="resume__head">
+        <h1 class="resume__name">{{ p.name }}</h1>
+        <p class="resume__title">{{ p.job_title }}, {{ p.company }} &middot; {{ r.headline }}</p>
+        <p class="resume__contact">
+            <span>{{ p.city }}, India</span>
+            <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+            <a href="{{ p.links.linkedin }}">linkedin.com/in/kriznaraj</a>
+            <a href="{{ p.links.github }}">github.com/kriznaraj</a>
+            <a href="{{ site.url }}/">kriznaraj.github.io</a>
+        </p>
+    </header>
+
+    <section class="resume__section">
+        <h2>Summary</h2>
+        <p class="resume__summary">{{ r.summary }}</p>
+    </section>
+
+    <section class="resume__section">
+        <h2>Selected impact</h2>
+        <ul class="resume__metrics">
+            {%- for stat in p.stats %}
+            <li><b>{{ stat.value }}</b> {{ stat.label }}</li>
+            {%- endfor %}
+        </ul>
+    </section>
+
+    <section class="resume__section">
+        <h2>Experience</h2>
+        {%- for role in xp.roles %}
+        <div class="resume__role">
+            <div class="resume__role-head">
+                <h3>{{ role.title }} &middot; <span>{{ role.org }}</span></h3>
+                <p class="resume__dates">{{ role.period }} &middot; {{ role.location }}</p>
+            </div>
+            <ul>
+                {%- assign limit = role.resume_bullets | default: 99 -%}
+                {%- for bullet in role.bullets limit: limit %}
+                <li>{{ bullet }}</li>
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- endfor %}
+    </section>
+
+    <section class="resume__section resume__section--split">
+        <div>
+            <h2>Core stack</h2>
+            <p class="resume__inline">{{ r.stack }}</p>
+        </div>
+        <div>
+            <h2>Education</h2>
+            <p class="resume__inline">
+                <b>{{ edu.degree }}</b>, {{ edu.graduation_year }}<br />
+                {{ edu.school }}, {{ p.city }}
+            </p>
+        </div>
+    </section>
+
+    <section class="resume__section">
+        <h2>Recognition &amp; service</h2>
+        <ul class="resume__compact">
+            {%- for item in edu.recognition %}
+            <li>{{ item }}</li>
+            {%- endfor %}
+        </ul>
+    </section>
+
+    {%- if r.projects %}
+    <section class="resume__section">
+        <h2>Side projects</h2>
+        <ul class="resume__compact">
+            {%- for item in r.projects %}
+            <li>{{ item }}</li>
+            {%- endfor %}
+        </ul>
+    </section>
+    {%- endif %}
+
+</article>

@@ -1,0 +1,85 @@
+eyebrow: Experience
+title: 13+ years, three companies
+
+roles:
+  - title: Staff Engineer
+    org: Chargebee
+    period: Sep 2017 &ndash; Present
+    location: Chennai, India
+    current: true
+    bullets:
+      - >-
+        <strong>Set technical direction across the AI org</strong>, architecting for an
+        <strong>8-engineer platform team</strong> (4 senior, 4 junior). Six product teams
+        &mdash; support, onboarding, billing, integrations, receivables and docs &mdash;
+        build on what we ship. Own <strong>Receivables end to end</strong> with a team of
+        four.
+      - >-
+        <strong>Built Chargebee&rsquo;s AI agents platform and Backstage</strong>, the
+        control plane for managing, evaluating and observing every agent in production
+        &mdash; per-step traces, latency and token-consumption monitoring, evals over
+        recorded interactions, and role-based admin actions.
+      - >-
+        <strong>Took the platform external as an MCP server</strong>, published in the
+        Claude marketplace and secured with OAuth 2.0 &mdash; pre-registration, refresh
+        tokens, per-agent client credentials, user-level consent, and tenant &times;
+        user/API/IP rate limiting. Adopted organically by <strong>100+ live sites</strong>,
+        with merchants composing custom MCP servers from our toolsets.
+      - >-
+        <strong>Architected and own Chargebee Copilot</strong>, evolving it from a RAG
+        assistant into a fully autonomous A2A agent system that resolves L2+ support
+        queries without human involvement. Decoupled Copilot Skills from MCP servers and
+        moved permissions onto user RBAC so any team can contribute skills.
+      - >-
+        <strong>Leading Billing Desk, an AI-first receivables product</strong> &mdash;
+        dunning sequence automation on a generic workflow executor, a collector queue
+        backed by Kafka event sync with reconciliation and retry, and precomputed
+        aggregates that keep list pages off expensive runtime queries.
+      - >-
+        <strong>Cut job queue wait time 40&ndash;60%</strong> (critical jobs to
+        sub-second) by restructuring runners, isolating priority work, and moving
+        non-durable tasks onto the DB-backed jobs framework. Built a
+        <strong>separate job system for agent inference</strong> (1M+/day), keeping
+        model-provider latency isolated from core billing.
+      - >-
+        <strong>Dockerised the entire UI and backend stack</strong> so it boots in a
+        couple of commands against any environment, and added a setup CLI, predev CDN and
+        EU/AU read replicas.
+      - >-
+        <strong>Architected the distributed job framework Chargebee&rsquo;s core billing runs on</strong> &mdash; subscriptions, invoicing, renewals, dunning &mdash; now <strong>40M+</strong>
+        operations/day with idempotency, retries, throttling, telemetry and SLA alerting.
+      - >-
+        <strong>Designed and led the ERP &amp; CRM integration platform</strong>, a
+        plugin-based architecture that cut integration effort 80% and shipped 10+
+        connectors. Served as NetSuite AR subject-matter expert.
+      - >-
+        <strong>Led a global schema migration</strong> unifying customer and account data
+        across geo-distributed shards for consistency and regional failover.
+      - >-
+        <strong>Core member of the API Review Council</strong> and contributor to senior
+        engineering hiring panels and mentorship.
+
+  - title: Senior Software Developer
+    org: Travel Republic
+    period: Sep 2014 &ndash; Aug 2017
+    location: Bangalore, India
+    bullets:
+      - >-
+        Built and maintained backend microservices powering flight and hotel bookings
+        for one of the UK&rsquo;s largest travel platforms.
+      - >-
+        Owned the manage-bookings and user dashboard modules, driving performance and
+        UX improvements.
+      - >-
+        Migrated legacy APIs to REST services and introduced structured logging and
+        error telemetry as part of the platform modernisation.
+
+  - title: Software Engineer
+    org: Bally Technologies
+    period: Feb 2013 &ndash; Sep 2014
+    location: Bangalore, India
+    bullets:
+      - Built reusable WPF components and UI libraries for enterprise casino platforms.
+      - >-
+        Developed internal marketing and voucher distribution tools used by operations
+        teams across the US and APAC.

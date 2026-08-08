@@ -1,0 +1,36 @@
+{%- comment -%}
+  Renders one project/initiative card.
+  Params: card (map), link_class (bool-ish string) — see _data/now.yml for shape.
+{%- endcomment -%}
+{%- assign hl = include.level | default: 3 -%}
+<article class="card{% if include.card.url %} card--link{% endif %}">
+    <p class="card__kicker">{{ include.card.kicker }}</p>
+    <h{{ hl }} class="card__title">
+        {%- if include.card.url -%}
+        <a href="{{ include.card.url }}"{% if include.card.external %} target="_blank" rel="noopener"{% endif %}>
+            {{ include.card.title }}
+        </a>
+        {%- else -%}
+        {{ include.card.title }}
+        {%- endif -%}
+    </h{{ hl }}>
+    {% for para in include.card.paragraphs %}
+    <p class="card__body">{{ para }}</p>
+    {% endfor %}
+    {% if include.card.bullets %}
+    <ul>
+        {% for bullet in include.card.bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% if include.card.tags %}
+    <div class="card__foot">
+        <ul class="tags">
+            {% for tag in include.card.tags %}
+            <li class="tag{% if forloop.first and include.card.accent_first %} tag--accent{% endif %}">{{ tag }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</article>

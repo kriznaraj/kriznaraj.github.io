@@ -1,0 +1,98 @@
+eyebrow: What I'm building now
+title: An agent platform, and an AI-first take on receivables
+lede: >-
+  My last year at Chargebee has been about turning a single assistant into a platform
+  other teams &mdash; and now merchants &mdash; build on, then pointing that platform
+  at a new product surface.
+
+cards:
+  - kicker: "AI Agents Platform · Chargebee"
+    title: The AI platform, MCP and Backstage
+    url: "/engineering-portfolio/#1-chargebee-ai-platform--backstage"
+    paragraphs:
+      - >-
+        Built the internal platform every AI feature at Chargebee runs on, plus
+        <strong>Backstage</strong> &mdash; the control plane for managing, evaluating and
+        observing agent behaviour, down to per-agent latency and token consumption on
+        every task.
+      - >-
+        The platform is now externally consumable. Chargebee&rsquo;s <strong>MCP server is
+        published in the Claude marketplace</strong>, secured with full OAuth 2.0
+        (pre-registration, refresh tokens, per-agent client credentials, user-level
+        consent), and merchants can compose <strong>custom MCP servers</strong> from our
+        toolsets. <strong>100+ live sites run on it</strong>, adopted organically with no
+        outbound push.
+    accent_first: true
+    tags: [MCP, OAuth 2.0, Agent orchestration, Evals, Multi-tenancy]
+
+  - kicker: "Copilot · Chargebee"
+    title: Copilot, rebuilt as an autonomous agent system
+    url: "/engineering-portfolio/#2-chargebee-copilot--autonomous-agent-system"
+    paragraphs:
+      - >-
+        Re-architected Copilot from a RAG assistant into a <strong>fully autonomous,
+        agent-to-agent system</strong>. The main agent acts as an
+        <strong>orchestrator</strong>, routing across specialised agents and holding the
+        bar on resolution quality. It resolves <strong>L2+ queries automatically</strong>
+        &mdash; the class of ticket that previously took days of human investigation.
+      - >-
+        It became a platform rather than a feature: Copilot Skills were decoupled from
+        MCP servers, permissions moved onto the user&rsquo;s own <strong>RBAC</strong>,
+        and any team can contribute skills. Now embedded across every Chargebee app.
+    accent_first: true
+    tags: [A2A, Copilot Skills, RBAC, Human-in-the-loop, File attachments]
+
+  - kicker: "Billing Desk · new vertical"
+    title: AI-first Accounts Receivable
+    url: "/engineering-portfolio/#3-ai-first-accounts-receivable"
+    paragraphs:
+      - >-
+        Leading a new receivables product &mdash; taking the AR domain expertise I built
+        over years of ERP work and rebuilding it around automation rather than forms and
+        queues.
+    bullets:
+      - >-
+        <strong>Receivables dashboard</strong> &mdash; 12-month outstanding and overdue
+        position with an aging report, live for all customers
+      - >-
+        <strong>Dunning sequence automation</strong> built as a generic workflow executor,
+        with a draft-and-publish authoring experience
+      - >-
+        <strong>Collector Queue</strong> on a multi-layer sync engine: Kafka events as the
+        primary path, a reconciliation sweep for missed updates, on-demand admin sync, and
+        failed-entity tracking with retries
+      - >-
+        Precomputed customer aggregates refreshed daily, taking expensive queries off
+        every list page
+    tags: [Kafka, MongoDB, Event-driven sync, Workflow engine]
+
+  - kicker: "Platform engineering · Chargebee"
+    title: Making the platform fast, and the stack easy to run
+    paragraphs:
+      - >-
+        <strong>Cut job queue wait time 40&ndash;60%</strong>, with critical jobs down to
+        sub-second, by restructuring runners and separating priority work from internal
+        work. Moved every non-DB-backed task onto the durable jobs framework so nothing is
+        lost on deploy, and added pick-up-delay vs execution-time observability to show
+        where latency actually goes.
+      - >-
+        On the developer side: <strong>Dockerised every UI and backend service</strong>, so
+        the whole stack boots in a couple of commands against any environment &mdash; plus
+        a setup CLI, a dedicated predev CDN, and read replicas in EU and AU.
+    accent_first: true
+    tags: [Docker, Job orchestration, Read replicas, Observability, DevEx]
+
+  - kicker: "Chargebee Hackathon · two-time winner"
+    title: First place in 2026 &mdash; and in 2020
+    paragraphs:
+      - >-
+        <strong>2026:</strong> rebuilt how Chargebee&rsquo;s engineering teams handle code
+        management &mdash; an AI-powered workflow with skills that compress the
+        development lifecycle.
+      - >-
+        <strong>2020:</strong> Chargebee as a merchant subscription aggregator driven by
+        <strong>voice as the primary input</strong> &mdash; six years before the agent
+        platform, and the same bet: the interface should adapt to the person, not the
+        other way round.
+    accent_first: true
+    tags: ["🏆 1st place ×2", Developer experience, Voice interfaces]

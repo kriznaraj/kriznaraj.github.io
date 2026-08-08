@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  Source for assets/og-cover.png (the social share card).
+  Regenerate after editing:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+    --headless --disable-gpu --hide-scrollbars --virtual-time-budget=8000 \
+    --window-size=1200,630 --screenshot=assets/og-cover.png \
+    assets/og-cover.src.html
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            width: 1200px;
+            height: 630px;
+            background: #0b1220;
+            color: #e5e7eb;
+            font-family: "Inter", system-ui, sans-serif;
+            padding: 72px 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: -280px;
+            left: -160px;
+            width: 900px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.20), transparent 68%);
+        }
+
+        .top, .bottom { position: relative; z-index: 1; }
+
+        .eyebrow {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: #60a5fa;
+            margin-bottom: 26px;
+        }
+
+        h1 {
+            font-size: 78px;
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 22px;
+        }
+
+        p.role {
+            font-size: 27px;
+            line-height: 1.42;
+            color: #94a3b8;
+            max-width: 22ch;
+            font-weight: 400;
+        }
+
+        p.role b { color: #e5e7eb; font-weight: 600; }
+
+        .stats {
+            display: flex;
+            gap: 56px;
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .stat .v {
+            display: block;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .stat .l {
+            display: block;
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .url {
+            position: absolute;
+            right: 76px;
+            bottom: 72px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 17px;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top">
+        <p class="eyebrow">Staff Engineer &middot; Chargebee</p>
+        <h1>Krishnaraj<br />Venkatesan</h1>
+        <p class="role">
+            <b>AI platforms</b>, distributed systems and billing infrastructure.
+        </p>
+    </div>
+
+    <div class="bottom">
+        <div class="stats">
+            <div class="stat"><span class="v">13+</span><span class="l">Years</span></div>
+            <div class="stat"><span class="v">40M+</span><span class="l">Billing jobs / day</span></div>
+            <div class="stat"><span class="v">30%</span><span class="l">Ticket inflow cut</span></div>
+            <div class="stat"><span class="v">100+</span><span class="l">Live MCP sites</span></div>
+        </div>
+    </div>
+
+    <span class="url">kriznaraj.github.io</span>
+</body>
+
+</html>
