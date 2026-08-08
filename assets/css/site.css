@@ -655,9 +655,11 @@ a:hover { text-decoration: underline; }
 
 .prose > h2:first-child { margin-top: 8px; border-top: 0; padding-top: 0; }
 
-/* "Problem", "Solution & Architecture", "Scale & Impact", "Role" labels. */
-.prose > h3,
-.prose > p > strong:only-child {
+/* Case-study section labels — "Problem", "Solution & Architecture", "Role".
+   These must be real headings: an earlier version inferred them from
+   `p > strong:only-child`, but :only-child ignores text nodes, so any sentence
+   containing a single bold phrase was reformatted as a label. */
+.prose > h3 {
   display: block;
   font-family: var(--font-mono);
   font-size: 12px;

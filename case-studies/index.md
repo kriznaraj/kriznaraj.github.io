@@ -14,11 +14,11 @@ mermaid: true
 
 *Apr 2025 – present · AI Platform team*
 
-**Problem**
+### Problem
 
 AI features were being built ad hoc, each team wiring its own prompts, retrieval and tooling. Once Copilot moved past single-turn RAG into multi-agent execution, the harder problem stopped being *"can it answer?"* and became *"why did it answer that, and how do we know it got better?"* — unanswerable without per-step visibility into every agent run.
 
-**Solution & Architecture**
+### Solution & Architecture
 
 - Built the **internal AI platform** every AI feature at Chargebee now runs on — shared agent runtime, tool contracts, retrieval and model access.  
 - Built **Backstage**, the control plane for **managing and evaluating AI interactions**.  
@@ -26,7 +26,7 @@ AI features were being built ad hoc, each team wiring its own prompts, retrieval
 - **Skill/agent registry**, so product teams register capabilities against the platform instead of forking Copilot.  
 - **Evaluation** over recorded real interactions, so behaviour changes are measured rather than eyeballed. Every LLM and human interaction is reviewable, with **random human sampling and an LLM judge** scoring quality — the mechanism that makes agent regressions visible before customers find them.
 
-**From internal platform to external product**
+### From internal platform to external product
 
 The platform stopped being internal-only. Chargebee's **MCP server** now exposes our toolsets to any MCP client — Claude, ChatGPT, Codex CLI — which meant solving the problems that come with being someone else's dependency:
 
@@ -36,7 +36,7 @@ The platform stopped being internal-only. Chargebee's **MCP server** now exposes
 - **YAML-defined agents, servers and tools**, so a new agent no longer requires a service code change or deploy.
 - **End-to-end MCP test suite** covering every toolset per server, positive and negative cases, run automatically against each newly published client.
 
-**How adoption actually happened**
+### How adoption actually happened
 
 An internal platform only becomes a platform when other teams choose it over building their own. We never had a mandate, so the approach was to make the alternative obviously more expensive:
 
@@ -47,18 +47,18 @@ An internal platform only becomes a platform when other teams choose it over bui
 
 That sequence is why six product teams now build on it. The technical work bought the credibility; the tooling removed the excuse.
 
-**Scale & Impact**
+### Scale & Impact
 
 - The platform is the **substrate for AI across Chargebee** — Copilot and downstream AI features build on it.  
 - **Six product teams** — support, onboarding, billing, integrations, receivables and docs — ship their own skills **without going through my team**, which is what unblocked Copilot's coverage growth.  
 - **Published to the Claude marketplace**, and adoption has been entirely organic — no outbound push. It reached **90+ live sites within weeks of rollout**, growing 125% week over week, and runs on **100+ live sites** today.  
 - Agent behaviour became **debuggable**: a slow or wrong answer resolves to a specific agent and step.
 
-**Notable Challenge — one URL, three regions**
+### Notable Challenge — one URL, three regions
 
 Marketplace listings accept a single MCP URL. We run region-specific endpoints (`mcp.chargebee.com`, `mcp.eu.`, `mcp.au.`) for data residency, so satisfying a single-URL registration without breaking regional isolation was a genuine constraint rather than a configuration detail.
 
-**Role**
+### Role
 
 - **Architect and builder** of both the platform and Backstage.  
 - Set the agent/skill contract other teams build against.
@@ -69,11 +69,11 @@ Marketplace listings accept a single MCP URL. We run region-specific endpoints (
 
 *Nov 2024 – present · GA Feb 2025 · AI Platform team*
 
-**Problem**
+### Problem
 
 Support teams were overwhelmed with repetitive billing queries, leading to high ticket inflow and delayed response times.
 
-**Solution & Architecture**
+### Solution & Architecture
 
 Copilot runs as a **fully autonomous, agent-to-agent (A2A)** system:
 
@@ -84,11 +84,11 @@ Copilot runs as a **fully autonomous, agent-to-agent (A2A)** system:
 
 In production, support has seen it independently handle cases such as **correcting an incorrect refund**, **troubleshooting invoice payments** by reading configuration and email logs, **customer spend analysis**, and attaching accept-quote links to quote emails. The refund case is a representative L2+ investigation: the kind of query that would otherwise have taken **several days** of human work.
 
-**Where it started**
+### Where it started
 
 The first version, GA in Feb 2025, was a single RAG pipeline: billing-domain retrieval over Pinecone, custom agents mapped to billing primitives (subscriptions, invoices, dunning), built on LangChain, LangGraph, Langfuse, Splunk and AWS. It worked, and it capped out where retrieval-only assistants cap out — it could answer, but it could not investigate. Getting past that ceiling is what forced the move to orchestration.
 
-**Where it runs, and what it can do**
+### Where it runs, and what it can do
 
 - **Embedded across every Chargebee application** — billing, docs, RevRec, retention, growth — as a resizable sidebar, with conversation history available from the Copilot menu.
 - **Permissions come from the user's own RBAC.** Copilot Skills were decoupled from MCP servers and merchant-managed role assignment was removed, so a skill can never exceed what the signed-in user is allowed to do.
@@ -96,26 +96,26 @@ The first version, GA in Feb 2025, was a single RAG pipeline: billing-domain ret
 - **Interactive UI components as tools**, letting the model ask structured multiple-choice questions rather than guessing intent, with human-in-the-loop approval for write actions.
 - **Page context** from detail pages is passed to the agent and can be dismissed by the user.
 
-**Operating it**
+### Operating it
 
 Model upgrades are treated as measurable changes, not swaps. Moving GPT-5.2 → 5.4 was benchmarked and adopted for **faster responses through fewer unnecessary tool calls, better tool-selection accuracy and less verbosity**; the current generation runs GPT-5.5. Negative reviews are analysed systematically — conversations are tagged by originating application so each module team reviews only what's theirs, with a dashboard tracking review sentiment and response quality. Concrete fixes have come out of that loop: pagination exhaustion in the resource filter agent, parameter confusion between product-catalog identifiers, and database IDs leaking into tool responses.
 
 Safety and correctness work has been part of the same effort — SSRF mitigation in the onboarding and knowledge-base toolsets, CSRF mitigation in the full-page onboarding agent, and card-number masking on submitted input.
 
-**Scale & Impact**
+### Scale & Impact
 
 - **~5,000 queries/day**.  
 - Latency: **10–30s per query**.  
 - Reduced ticket inflow by **30%**; improved first-response time by **50%**.  
 - Resolves **L2+ tickets end to end** — work that previously took days of human investigation.
 
-**Role**
+### Role
 
 - **Tech Lead**, 3-person team.  
 - End-to-end ownership: infra, pipeline design, monitoring, rollout.  
 - Collaborated with product/support teams to refine Copilot behaviour.
 
-**Architecture Diagram**
+### Architecture Diagram
 
 ```mermaid
 flowchart TB
@@ -147,11 +147,11 @@ flowchart TB
 
 > **Status: shipping in stages.** The dashboard is live for all customers; dunning automation and the collector queue are rolling out to production sites. Newer surfaces are still in build.
 
-**Problem**
+### Problem
 
 Receivables is still run out of queues and forms. Collectors chase invoices manually, dunning is a static schedule rather than a decision, customer replies get triaged by hand, and the context needed to act — what was promised, what's disputed, what's actually owed — is scattered across systems. It's a domain built for humans doing repetitive lookups, which is precisely the shape of work software should be absorbing.
 
-**Solution & Architecture**
+### Solution & Architecture
 
 **Receivables dashboard** — a 12-month position on outstanding, overdue and not-overdue balances, plus an aging report. Live for all customers. Metrics were originally served by RevenueStory APIs and are being migrated onto Billing Desk's own metrics APIs, so every receivables number resolves to one system rather than two.
 
@@ -164,7 +164,7 @@ Two decisions worth calling out:
 
 Authoring is **draft-and-publish with auto-save**: sequences are configured iteratively and published when ready, not edited live.
 
-**Collector Queue — the sync engine**
+### Collector Queue — the sync engine
 
 The queue needs a fast, queryable local view of unpaid invoices and customers. Sync is deliberately layered, because any single mechanism eventually misses something:
 
@@ -197,17 +197,17 @@ flowchart TB
 
 Aggregates (aging buckets, outstanding amounts) are **precomputed during sync** and refreshed by daily jobs, which keeps expensive aggregation off the request path for every list page.
 
-**Notable Challenge — reply threading across email providers**
+### Notable Challenge — reply threading across email providers
 
 Supporting a real inbox means mapping an inbound reply back to the message that caused it. The standard answer is the `Message-ID` header, which turned out not to be dependable here: it isn't stored today by SendGrid, isn't retrievable through generic SMTP, and behaves inconsistently across providers — including merchants' own custom SMTP. Chargebee's email system was built to *send* notifications, with replies going to the merchant's configured from-address, not to be an inbox.
 
 So the threading model has to be **provider-agnostic** rather than relying on a header we can't guarantee. That, rather than the UI, is the real design problem in this area.
 
-**Why this sits with me**
+### Why this sits with me
 
 It's the intersection of the two things I've spent the most time on: **deep AR and billing domain expertise** from years of NetSuite and ERP integration work, and the **agent platform** I built. The domain knowledge is what makes the automation correct; the platform is what makes it shippable.
 
-**Role**
+### Role
 
 - **Leading the architecture and delivery** of the vertical, end to end.  
 - Owned the sync engine, sequence framework, notification integration and metrics APIs.
@@ -218,29 +218,29 @@ It's the intersection of the two things I've spent the most time on: **deep AR a
 
 *Late 2021 – early 2022 · Core Platform team*
 
-**Problem**
+### Problem
 
 Chargebee needed a **fault-tolerant async system** to run subscription renewals, invoicing, reporting, and integrations — at **tens of millions of jobs/day** scale.
 
-**Solution & Architecture**
+### Solution & Architecture
 
 - Built a **DB-driven distributed job framework** (no Kafka/SQS).  
 - Components: **Job Picker**, **Executor**, **Throttler**, **Config Manager (Vinyas)**.  
 - Job types: recurring, site-segmented, transactional, SLA-based, idempotent (WIP).  
 - **Observability**: Splunk dashboards, CloudWatch metrics, SLA breach alerts.
 
-**Scale & Impact**
+### Scale & Impact
 
 - **40M+ jobs/day**, and it is what Chargebee's **core billing modules** run on — subscriptions, invoicing, renewals, dunning.  
 - **Avg exec < 1.5s**, 95% < 3s.  
 - Multi-tenant isolation + fairness (throttling).
 
-**Notable Incident**
+### Notable Incident
 
 - **Duplicate execution SEV** due to race conditions.  
 - Solved with a **two-step picking protocol**: atomic `scheduled→picked` in DB, then atomic `picked→started` before execution. Eliminated duplicates.
 
-**Later: attacking queue wait, not execution time**
+### Later: attacking queue wait, not execution time
 
 Average execution time had never been the problem — jobs were fast once they started. The latency users actually felt was *waiting to be picked up*, and it was invisible, because total duration conflated the two. Splitting the measurement into **pick-up delay vs execution time vs total** made the real distribution legible for the first time, which mattered increasingly as LLM invocations and agent runtime loops began running as jobs.
 
@@ -255,7 +255,7 @@ With that visible, the fixes were targeted:
 
 The general lesson: an aggregate metric that averages two different phenomena will hide the one that's hurting. The instrumentation change was worth more than any single optimisation that followed it.
 
-**A second job system, deliberately kept separate**
+### A second job system, deliberately kept separate
 
 When agent workloads arrived, the obvious move was to run them on the framework that already existed. We built a **separate job system for agent inference and interaction handling** instead — now **over a million jobs a day** — with the core billing framework left untouched.
 
@@ -263,13 +263,13 @@ The two workloads have almost nothing in common operationally. Billing jobs are 
 
 Keeping them separate costs some duplicated infrastructure. What it buys is a blast radius: a model provider degrading, a runaway agent loop or a bad prompt deploy cannot contend with subscription billing for workers. For a system the business runs on, that trade is not close.
 
-**Role**
+### Role
 
 - **Tech Lead alongside Architect**.  
 - Owned schema design, idempotency semantics, and contention resolution.  
 - Partnered with SREs for scaling/sharding strategy and monitoring.
 
-**Architecture Diagram**
+### Architecture Diagram
 
 ```mermaid
 flowchart LR
@@ -301,11 +301,11 @@ flowchart LR
 
 *2020 · Integrations team*
 
-**Problem**
+### Problem
 
 Every integration — NetSuite, QuickBooks, HubSpot, Intercom — had been built as its own codebase. Each one re-solved the same problems in a slightly different way: scheduling, batching, field mapping, retry semantics, failure visibility. The per-connector cost was high, but the real damage was compounding: a fix to retry logic in one connector didn't reach the other nine, so reliability varied by which integration a merchant happened to use, and every new connector added a maintenance surface rather than reusing one.
 
-**Solution & Architecture**
+### Solution & Architecture
 
 The bet was that the *differences* between connectors are narrower than they look. Auth, endpoints, field names and rate limits vary; scheduling, batching, checkpointing, retry and reconciliation do not. So Catalyst separates the two: the engine is written once, and each connector supplies only what is genuinely specific to it.
 
@@ -318,26 +318,26 @@ The bet was that the *differences* between connectors are narrower than they loo
 
 The 80% figure is a direct consequence of that split: the engine work is amortised across every connector, so the marginal integration costs roughly what its genuinely unique parts cost — and nothing more.
 
-**Scale & Impact**
+### Scale & Impact
 
 - Unified **~10 integrations** onto Catalyst.  
 - **90k records/min throughput** (well above API limits).  
 - Reduced new integration dev effort by **80%**.
 
-**Notable Challenge — config at the wrong altitude**
+### Notable Challenge — config at the wrong altitude
 
 NetSuite tax sync failed intermittently, and only for some merchants. The cause was that SuiteTax provider configuration was modelled at the **integration** level when it is genuinely a **tenant** property — two merchants on the same connector can run different tax providers. Moving that config from integration-level to tenant-level fixed it.
 
 The interesting part is the class of bug rather than the instance: in a config-driven framework, most defects aren't logic errors, they're settings modelled at the wrong altitude. Getting the ownership boundary of a config value right is the design work.
 
-**Role**
+### Role
 
 - **Core Contributor & Tech Lead**.  
 - Architected pipeline, config-driven model, monitoring.  
 - Owned accounting integrations (NetSuite, Xero, QuickBooks).  
 - Collaborated with SREs on sharding + operational SLAs.
 
-**Architecture Diagram**
+### Architecture Diagram
 
 ```mermaid
 flowchart TB
@@ -364,11 +364,11 @@ flowchart TB
 
 ## 6. Revmonk – Startup (Lead Intelligence Platform)
 
-**Problem**
+### Problem
 
 Sales teams lacked **real-time lead intelligence**. Existing tools required manual enrichment and lacked automated outreach.
 
-**Solution & Architecture**
+### Solution & Architecture
 
 - Co-founded and built **Revmonk from scratch**.  
 - **Tracking Layer**: ~10k–50k events/tenant/day.  
@@ -377,28 +377,26 @@ Sales teams lacked **real-time lead intelligence**. Existing tools required manu
 - **Outreach Automation**: SendGrid workflows, >95% deliverability.  
 - **Frontend**: React + Next.js dashboard for sales teams.
 
-**Scale & Impact**
+### Scale & Impact
 
 - **50+ trial users**, **2 paying customers**.  
 - Pipeline processed **hundreds of thousands of events/day**.  
 - Event → Outreach trigger in **seconds**.
 
-**Notable Challenges**
+### Notable Challenges
 
 - API cost → solved with caching + tiered enrichment.  
 - Deliverability issues → fixed with DKIM/SPF, warmed IPs, personalization.
 
-**Role & Ownership**
+### Role & Ownership
 
 - **Co-Founder & Sole Engineer (with 1 intern)**.  
 - Owned end-to-end stack: backend, frontend, infra, outreach.  
 - Took part in **customer calls, demos, onboarding**.  
 - Partnered with co-founder (sales/marketing).  
 
-**Why we shut it down**
+### Why we shut it down
 
-We had paying customers and a working product, and stopped anyway. Enrichment was the problem: every tracked visitor cost money whether or not they ever converted, so unit economics got *worse* with usage. Caching and tiered enrichment bought us margin but didn't change the shape of the curve — at our price point, the cost floor sat above what the product could sustainably charge.
+We had a working product and paying customers, and stopped anyway. The reason was simple and unglamorous: **operational cost.** Running the tracking, enrichment and outreach pipeline cost more than the business was bringing in, and engineering could only narrow the gap — caching and tiered enrichment trimmed the bill without changing the conclusion.
 
-The lesson I took from it: **a per-unit cost sitting inside a core loop is an architectural constraint, not a line item.** We treated enrichment spend as something to optimise later, when it was really deciding the business model from day one. It's the same class of problem as per-token cost in an agent loop — which is why Backstage tracks token consumption per task rather than per month.
-
-Shutting it down with revenue on the table was the right call, and making it was more useful than the build.
+Deciding to stop while revenue was still coming in was harder than building the product had been.
