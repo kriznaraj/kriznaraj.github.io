@@ -1,7 +1,7 @@
 /* ==========================================================================
    Krishnaraj Venkatesan — design system
    One stylesheet for the whole site: the profile page (/) and the long-form
-   case studies (/engineering-portfolio/). The .prose rules near the bottom
+   case studies (/case-studies/). The .prose rules near the bottom
    style Markdown rendered by kramdown; everything above is shared.
    ========================================================================== */
 
@@ -630,7 +630,7 @@ a:hover { text-decoration: underline; }
 }
 
 /* ==========================================================================
-   Long-form prose — the case-study page at /engineering-portfolio/, rendered
+   Long-form prose — the case-study page at /case-studies/, rendered
    from Markdown by kramdown. Kramdown emits a flat heading/paragraph stream
    with no wrapper elements, so these rules style that stream directly.
    ========================================================================== */
@@ -761,21 +761,21 @@ a:hover { text-decoration: underline; }
   padding: 10px;
 }
 
-/* Portfolio header */
-.portfolio-header {
+/* Long-form page header */
+.page-header {
   padding: 56px 0 40px;
   background: radial-gradient(900px 380px at 15% -10%, var(--accent-soft), transparent 70%);
   border-bottom: 1px solid var(--border);
 }
 
-.portfolio-title {
+.page-title {
   font-size: clamp(30px, 5vw, 44px);
   line-height: 1.08;
   letter-spacing: -0.03em;
   margin: 0 0 12px;
 }
 
-.portfolio-tagline {
+.page-tagline {
   color: var(--muted);
   font-size: 17px;
   margin: 0;

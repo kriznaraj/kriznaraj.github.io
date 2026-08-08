@@ -8,7 +8,7 @@ lede: >-
 cards:
   - kicker: "AI Agents Platform · Chargebee"
     title: The AI platform, MCP and Backstage
-    url: "/engineering-portfolio/#1-chargebee-ai-platform--backstage"
+    url: "/case-studies/#1-chargebee-ai-platform--backstage"
     paragraphs:
       - >-
         Built the internal platform every AI feature at Chargebee runs on, plus
@@ -27,7 +27,7 @@ cards:
 
   - kicker: "Copilot · Chargebee"
     title: Copilot, rebuilt as an autonomous agent system
-    url: "/engineering-portfolio/#2-chargebee-copilot--autonomous-agent-system"
+    url: "/case-studies/#2-chargebee-copilot--autonomous-agent-system"
     paragraphs:
       - >-
         Re-architected Copilot from a RAG assistant into a <strong>fully autonomous,
@@ -44,7 +44,7 @@ cards:
 
   - kicker: "Billing Desk · new vertical"
     title: AI-first Accounts Receivable
-    url: "/engineering-portfolio/#3-ai-first-accounts-receivable"
+    url: "/case-studies/#3-ai-first-accounts-receivable"
     paragraphs:
       - >-
         Leading a new receivables product &mdash; taking the AR domain expertise I built

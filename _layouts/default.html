@@ -60,7 +60,7 @@
                 <a href="{{ '/' | relative_url }}{{ item.href }}">{{ item.label }}</a>
                 {% endfor %}
                 {% if page.url == '/' %}
-                <a class="nav__cta" href="{{ site.data.profile.portfolio_url | relative_url }}">Case&nbsp;studies&nbsp;&rarr;</a>
+                <a class="nav__cta" href="{{ site.data.profile.case_studies_url | relative_url }}">Case&nbsp;studies&nbsp;&rarr;</a>
                 {% else %}
                 <a class="nav__cta" href="{{ '/' | relative_url }}">&larr;&nbsp;Back&nbsp;to&nbsp;profile</a>
                 {% endif %}
@@ -88,7 +88,7 @@
         <div class="container footer__inner">
             <p class="footer__line">&copy; {{ "now" | date: "%Y" }} {{ site.data.profile.name }}</p>
             <p class="footer__line">
-                <a href="{{ site.data.profile.portfolio_url }}">Engineering portfolio</a> &middot;
+                <a href="{{ site.data.profile.case_studies_url }}">Case studies</a> &middot;
                 <a href="{{ site.data.profile.links.github }}" target="_blank" rel="noopener">GitHub</a> &middot;
                 <a href="{{ site.data.profile.links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
             </p>

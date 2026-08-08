@@ -1,6 +1,6 @@
-# Contents rail for /engineering-portfolio/.
+# Contents rail for /case-studies/.
 # `anchor` must match the heading ID kramdown generates from each `## ` heading
-# in engineering-portfolio/index.md. With the GFM parser the leading number is
+# in case-studies/index.md. With the GFM parser the leading number is
 # kept, punctuation is stripped, and spaces become hyphens — so
 #   "## 1. Chargebee AI Platform & Backstage"
 # becomes

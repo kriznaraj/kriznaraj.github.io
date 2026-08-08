@@ -10,7 +10,7 @@ Live at **https://kriznaraj.github.io**
 | URL | Source | Layout |
 |---|---|---|
 | `/` | `index.html` | `default` |
-| `/engineering-portfolio/` | `engineering-portfolio/index.md` | `prose` |
+| `/case-studies/` | `case-studies/index.md` | `prose` |
 | `/resume/` | `resume.md` | `resume` |
 
 ## Content lives in `_data`, not in markup
@@ -58,7 +58,7 @@ export PATH="$HOME/.gem/ruby/2.6.0/bin:$PATH"
 Then either:
 
 ```sh
-./preview.sh      # one-shot build, serves / and /engineering-portfolio/
+./preview.sh      # one-shot build, serves / and /case-studies/
 jekyll serve      # rebuilds on save, better while editing
 ```
 

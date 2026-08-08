@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the site and serve it locally:
 #   http://localhost:4000/                        -> profile
-#   http://localhost:4000/engineering-portfolio/  -> case studies
+#   http://localhost:4000/case-studies/           -> case studies
 #
 # This is a one-shot build. While actively editing, prefer `jekyll serve`,
 # which rebuilds on save.
@@ -22,8 +22,8 @@ jekyll build -d "$OUT" -q
 
 trap 'rm -rf "$OUT"' EXIT
 echo
-echo "  profile    http://localhost:$PORT/"
-echo "  portfolio  http://localhost:$PORT/engineering-portfolio/"
+echo "  profile       http://localhost:$PORT/"
+echo "  case studies  http://localhost:$PORT/case-studies/"
 echo "  ctrl-c to stop"
 echo
 cd "$OUT" && python3 -m http.server "$PORT" >/dev/null 2>&1

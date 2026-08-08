@@ -3,12 +3,12 @@ title: The systems underneath
 lede_html: >-
   Earlier platform work that the current AI systems are built on. Each is written up in
   depth &mdash; problem, architecture, scale and my actual role &mdash; in the
-  <a href="/engineering-portfolio/">case studies</a>.
+  <a href="/case-studies/">case studies</a>.
 
 cards:
   - kicker: "Platform engineering · 2021–22"
     title: Distributed Jobs Framework
-    url: "/engineering-portfolio/#4-chargebee-jobs-framework--distributed-job-processing"
+    url: "/case-studies/#4-chargebee-jobs-framework--distributed-job-processing"
     paragraphs:
       - >-
         The job framework <strong>Chargebee&rsquo;s core billing runs on</strong> &mdash; subscriptions, invoicing, renewals and dunning &mdash; at <strong>40M+ jobs/day</strong>, with
@@ -22,7 +22,7 @@ cards:
 
   - kicker: "Integration platform · 2020"
     title: Catalyst Sync Framework
-    url: "/engineering-portfolio/#5-catalyst-sync-framework--unified-integration-platform"
+    url: "/case-studies/#5-catalyst-sync-framework--unified-integration-platform"
     paragraphs:
       - >-
         A plugin-based integration platform that standardised data flow to NetSuite,

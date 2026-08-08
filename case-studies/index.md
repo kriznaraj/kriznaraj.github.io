@@ -1,12 +1,12 @@
 ---
 layout: prose
-title: "Engineering Portfolio – Krishnaraj Venkatesan"
-heading: "Engineering Portfolio"
-tagline: "Long-form case studies on the systems I've architected and owned — the problem, the architecture, the numbers it runs at, and what my actual role was."
+title: "Case Studies – Krishnaraj Venkatesan"
+heading: "Case Studies"
+tagline: "The systems I've architected and owned — the problem, the architecture, the numbers each one runs at, and what my actual role was."
 description: "Long-form case studies on the AI platforms, distributed systems and billing infrastructure I have architected and owned."
-permalink: /engineering-portfolio/
+permalink: /case-studies/
 toc: true
-toc_heading: "Case studies"
+toc_heading: "On this page"
 mermaid: true
 ---
 
