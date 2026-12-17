@@ -8,7 +8,7 @@ summary: >-
   client teams and architect of Aatra OS, the agent-run platform the company works in. Before that, Staff Engineer at Chargebee; 13+ years building AI platforms, distributed systems and billing
   infrastructure. Set technical direction across Chargebee&rsquo;s AI org and architected
   for its 8-engineer platform team, with six product teams building on what we shipped.
-  Architect of Chargebee Copilot &mdash; now a fully autonomous agent system resolving
+  Architect of Chargebee Copilot &mdash; now an autonomous agent system, with human approval on writes, resolving
   L2+ support tickets &mdash; and of the MCP server that took the platform to merchants,
   adopted by 100+ live sites. Earlier, architected a job framework running
   40M+ jobs/day, which Chargebee&rsquo;s core billing still runs on. Led Billing

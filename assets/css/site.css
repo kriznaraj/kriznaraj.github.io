@@ -339,6 +339,13 @@ a:hover { text-decoration: underline; }
   gap: 7px;
 }
 
+/* A middle dot between meta items, so they don't read as one run-on line. */
+.hero__meta span + span::before {
+  content: "\00B7";
+  margin-right: 13px;
+  color: var(--faint);
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

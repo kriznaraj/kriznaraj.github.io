@@ -52,8 +52,8 @@ roles:
         with merchants composing custom MCP servers from our toolsets.
       - >-
         <strong>Architected and owned Chargebee Copilot</strong>, evolving it from a RAG
-        assistant into a fully autonomous A2A agent system that resolves L2+ support
-        queries without human involvement. Decoupled Copilot Skills from MCP servers and
+        assistant into an autonomous A2A agent system, with human approval on writes, that
+        resolves L2+ support queries. Decoupled Copilot Skills from MCP servers and
         moved permissions onto user RBAC so any team can contribute skills.
       - >-
         <strong>Led Billing Desk, an AI-first receivables product</strong> &mdash;

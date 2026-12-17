@@ -69,7 +69,7 @@ Some kinds are **fixed and can't be raised**, from the UI or over MCP: mail to a
 
 ### Scale & Impact
 
-- **From design to a 100+-module system in about three weeks**, with 3,000+ tests, built test-first by parallel Claude Code agents, with several releases a day at its peak. A first version ran the company through November.
+- **The first version went live in November; the December rebuild went from design to a 100+-module system in about three weeks**, with 3,000+ tests, built test-first by parallel Claude Code agents, with several releases a day at its peak.
 - Built the way Aatra builds for clients: each agent works in its own git worktree with its own test database, and nothing merges until the full local gate passes.
 - One **cost gate** is the only door to any model: an allowlist, per-day budget caps and a cost log, so a runaway loop costs a few dollars, not a few hundred.
 - **Provider-neutral ports** for mail, calendar and the agent runtime, each with a conformance suite, so a vendor is one adapter, not a rewrite.
@@ -164,7 +164,7 @@ The same primitives are the foundation of **[arc](https://witharc.ai/)**, Charge
 
 ### Notable Challenge — one URL, three regions
 
-Marketplace listings accept a single MCP URL. We run region-specific endpoints (`mcp.chargebee.com`, `mcp.eu.`, `mcp.au.`) for data residency, so satisfying a single-URL registration without breaking regional isolation was a genuine constraint rather than a configuration detail.
+Marketplace listings accept a single MCP URL. We run separate US, EU and AU endpoints for data residency, so satisfying a single-URL registration without breaking regional isolation was a genuine constraint rather than a configuration detail.
 
 The answer was to make the public URL a **global entry point that only decides where you belong**. A client connects to the one listed URL and signs in through OAuth; at sign-in we resolve which region the merchant's account lives in, and the token is issued for that region. From then on every tool call goes to the merchant's regional endpoint, so customer data is only ever served from its own region and never passes through another one.
 
@@ -195,7 +195,7 @@ Support teams were overwhelmed with repetitive billing queries, leading to high 
 
 ### Solution & Architecture
 
-Copilot runs as a **fully autonomous, agent-to-agent (A2A)** system:
+Copilot runs as an **autonomous, agent-to-agent (A2A)** system, with human approval on writes:
 
 - The **main Copilot agent acts as an orchestrator**, routing work across specialised agents and holding the bar on answer quality and resolution — not just retrieval.  
 - Specialised agents include a **data lookup agent**, a **knowledge base agent**, and a **support first-response agent** that works the first-response SLA on the support desk.  
@@ -350,7 +350,7 @@ It's the intersection of the two things I've spent the most time on: **deep AR a
 <div class="cs-summary">
   <div><span class="cs-summary__label">What it is</span><p>The DB-driven job framework Chargebee&#8217;s core billing runs on, with no Kafka or SQS in the path.</p></div>
   <div><span class="cs-summary__label">My role</span><p>Tech lead alongside the architect.</p></div>
-  <div><span class="cs-summary__label">Result</span><p>40M+ jobs a day, average under 1.5s; later 40–60% less queue wait, and a separate 1M+/day job system for agents.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>40M+ jobs a day, average under 1.5s; later 40–60% less queue wait, and, in 2025 – 2026, a separate 1M+/day job system for agents.</p></div>
 </div>
 
 
@@ -362,7 +362,7 @@ Chargebee needed a **fault-tolerant async system** to run subscription renewals,
 
 - Built a **DB-driven distributed job framework** (no Kafka/SQS).  
 - Components: **Job Picker**, **Executor**, **Throttler**, **Config Manager (Vinyas)**.  
-- Job types: recurring, site-segmented, transactional, SLA-based, idempotent (WIP).  
+- Job types: recurring, site-segmented, transactional, SLA-based, idempotent.  
 - **Observability**: Splunk dashboards, CloudWatch metrics, SLA breach alerts.
 
 ### Scale & Impact
@@ -391,7 +391,7 @@ With that visible, the fixes were targeted:
 
 The general lesson: an aggregate metric that averages two different phenomena will hide the one that's hurting. The instrumentation change was worth more than any single optimisation that followed it.
 
-### A second job system, deliberately kept separate
+### A second job system, deliberately kept separate (2025 – 2026)
 
 When agent workloads arrived, the obvious move was to run them on the framework that already existed. We built a **separate job system for agent inference and interaction handling** instead — now **over a million jobs a day** — with the core billing framework left untouched.
 

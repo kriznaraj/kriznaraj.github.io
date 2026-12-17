@@ -92,8 +92,7 @@ cards:
     url: "/case-studies/#3-chargebee-copilot--autonomous-agent-system"
     paragraphs:
       - >-
-        Re-architected Copilot from a RAG assistant into a <strong>fully autonomous,
-        agent-to-agent system</strong>. The main agent acts as an
+        Re-architected Copilot from a RAG assistant into a <strong>autonomous agent-to-agent system</strong>, with human approval on writes. The main agent acts as an
         <strong>orchestrator</strong>, routing across specialised agents and holding the
         bar on resolution quality. It resolves <strong>L2+ queries automatically</strong>
         &mdash; the class of ticket that previously took days of human investigation.
