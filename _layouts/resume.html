@@ -25,7 +25,8 @@ layout: default
         <p class="resume__title">{{ p.job_title }}, {{ p.company }} &middot; {{ r.headline }}</p>
         <p class="resume__contact">
             <span>{{ p.city }}, India</span>
-            <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+            {%- assign resume_email = p.resume_email | default: p.email -%}
+            <a href="mailto:{{ resume_email }}">{{ resume_email }}</a>
             <a href="{{ p.links.linkedin }}">linkedin.com/in/kriznaraj</a>
             <a href="{{ p.links.github }}">github.com/kriznaraj</a>
             <a href="{{ site.url }}/">kriznaraj.github.io</a>

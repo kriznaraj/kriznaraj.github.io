@@ -18,4 +18,4 @@ groups:
   - heading: Architecture
     items: [Event-driven design, Idempotency patterns, Multi-tenancy, Observability]
   - heading: Domain
-    items: [Subscription billing, Accounts receivable, NetSuite]
+    items: [Subscription billing, Accounts receivable, "ERP &amp; CRM integrations"]

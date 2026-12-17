@@ -1,18 +1,76 @@
 eyebrow: What I'm building now
-title: An agent platform, and an AI-first take on receivables
+title: Aatra, and my last year at Chargebee
 lede: >-
-  My last year at Chargebee has been about turning a single assistant into a platform
+  Since August 2026 I&rsquo;ve been building Aatra, Aatra OS and our open-source agent tooling.
+  Before that, my last year at Chargebee was about turning a single assistant into a platform
   other teams &mdash; and now merchants &mdash; build on, then pointing that platform
   at a new product surface.
 
 cards:
-  - kicker: "AI Agents Platform · Chargebee"
-    title: The AI platform, MCP and Backstage
-    url: "/case-studies/#1-chargebee-ai-platform--backstage"
+  - kicker: "Aatra · co-founder &amp; CTO"
+    title: AI consulting, and software in weeks
+    url: "https://aatra.ai"
+    external: true
     paragraphs:
       - >-
-        Built the internal platform every AI feature at Chargebee runs on, plus
-        <strong>Backstage</strong> &mdash; the control plane for managing, evaluating and
+        Aatra does two things for tech organisations:
+    bullets:
+      - >-
+        <strong>AI consulting</strong> &mdash; we embed with your team, find where AI
+        agents actually pay off, and put a number on the return before anything is built
+      - >-
+        <strong>Software in weeks</strong> &mdash; production-ready agents, and dependable
+        workflow software where AI doesn&rsquo;t belong, shipped in weeks rather than
+        quarters
+    accent_first: true
+    tags: [AI consulting, AI agents, MCP, Human-in-the-loop, Evals]
+
+  - kicker: "Aatra OS · internal platform"
+    title: An operating system for the company, run by agents
+    url: "/case-studies/#1-aatra-os--agent-run-operating-system"
+    paragraphs:
+      - >-
+        The system Aatra runs on. Mail, calendar and meeting notes flow through one
+        triage pipeline into <strong>durable tasks</strong>; agents read, draft and review,
+        and people approve before anything leaves the building. A <strong>company
+        Brain</strong> &mdash; a fact ledger with hybrid search &mdash; learns from every
+        input and every correction.
+      - >-
+        <strong>Every action in the UI is also an MCP tool</strong> (85 today), behind
+        OAuth and the member&rsquo;s own role, so Claude Code or any agent works the
+        same queue a person does. Three services &mdash; Ops, Agent and Brain &mdash;
+        talk only through tools and events.
+    accent_first: true
+    tags: [MCP, Claude Managed Agents, DBOS, Human-in-the-loop, Next.js, Postgres, SQLite]
+
+  - kicker: "Open source · Aatra"
+    title: Tools for Claude Code and agent workflows
+    url: "https://github.com/aatra-ai"
+    external: true
+    paragraphs:
+      - >-
+        Small, MIT-licensed tools we use every day, released as open source:
+    bullets:
+      - >-
+        <a href="https://github.com/aatra-ai/claude-code-usage-meter" target="_blank"
+        rel="noopener"><strong>claude-code-usage-meter</strong></a> &mdash; live token
+        usage and limits in Claude Code, with warnings before you hit them
+      - >-
+        <a href="https://github.com/aatra-ai/claude-code-secret-guard" target="_blank"
+        rel="noopener"><strong>claude-code-secret-guard</strong></a> &mdash; keeps secrets
+        out of Claude Code&rsquo;s context: blocks env and key file reads, masks keys in
+        tool output
+    accent_first: true
+    tags: [Claude Code, MIT, TypeScript]
+
+  - kicker: "AI Agents Platform · Chargebee"
+    title: The AI platform, MCP and Backstage
+    url: "/case-studies/#2-chargebee-ai-platform--backstage"
+    paragraphs:
+      - >-
+        Built the internal platform every AI feature at Chargebee runs on &mdash; durable
+        <strong>tasks, drafts, artifacts</strong> and human-in-the-loop waits as shared
+        primitives &mdash; plus <strong>Backstage</strong> &mdash; the control plane for managing, evaluating and
         observing agent behaviour, down to per-agent latency and token consumption on
         every task.
       - >-
@@ -22,12 +80,16 @@ cards:
         consent), and merchants can compose <strong>custom MCP servers</strong> from our
         toolsets. <strong>100+ live sites run on it</strong>, adopted organically with no
         outbound push.
+      - >-
+        Those primitives now ship as <strong><a href="https://witharc.ai/" target="_blank" rel="noopener">arc</a></strong>, Chargebee&rsquo;s
+        deliberate agents for finance operations, in early access. I&rsquo;m on its core
+        team and helped architect it.
     accent_first: true
-    tags: [MCP, OAuth 2.0, Agent orchestration, Evals, Multi-tenancy]
+    tags: [arc, MCP, OAuth 2.0, Agent orchestration, Evals]
 
   - kicker: "Copilot · Chargebee"
     title: Copilot, rebuilt as an autonomous agent system
-    url: "/case-studies/#2-chargebee-copilot--autonomous-agent-system"
+    url: "/case-studies/#3-chargebee-copilot--autonomous-agent-system"
     paragraphs:
       - >-
         Re-architected Copilot from a RAG assistant into a <strong>fully autonomous,
@@ -44,10 +106,10 @@ cards:
 
   - kicker: "Billing Desk · new vertical"
     title: AI-first Accounts Receivable
-    url: "/case-studies/#3-ai-first-accounts-receivable"
+    url: "/case-studies/#4-ai-first-accounts-receivable"
     paragraphs:
       - >-
-        Leading a new receivables product &mdash; taking the AR domain expertise I built
+        Led a new receivables product &mdash; taking the AR domain expertise I built
         over years of ERP work and rebuilding it around automation rather than forms and
         queues.
     bullets:

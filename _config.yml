@@ -1,10 +1,10 @@
 # Keep title under ~60 chars and description under ~155 — search results
 # truncate beyond that.
-title: "Krishnaraj Venkatesan — Staff Engineer, Chargebee"
-short_title: "Krishnaraj Venkatesan — Staff Engineer, Chargebee"
+title: "Krishnaraj Venkatesan — Co-founder & CTO, Aatra"
+short_title: "Krishnaraj Venkatesan — Co-founder & CTO, Aatra"
 description: >-
-  Staff Engineer at Chargebee building AI platforms and distributed systems:
-  Chargebee Copilot, an MCP server on 100+ sites, a 40M+ jobs/day framework.
+  Co-founder & CTO of Aatra: AI consulting, software in weeks. Ex-Staff Engineer at
+  Chargebee: Copilot, an MCP server on 100+ sites, a 40M+ jobs/day framework.
 url: "https://kriznaraj.github.io"
 baseurl: ""
 

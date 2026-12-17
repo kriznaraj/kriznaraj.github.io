@@ -10,21 +10,125 @@ toc_heading: "On this page"
 mermaid: true
 ---
 
-## 1. Chargebee AI Platform & Backstage
+## 1. Aatra OS – Agent-Run Operating System
 
-*Apr 2025 – present · AI Platform team*
+*Nov 2026 – present · Aatra, internal platform*
+
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>Aatra&#8217;s agent-run operating system: Ops, Agent and Brain, joined only by tools and events.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Architect and lead builder; coordinated the parallel agent build.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>Live in two days, then 100+ modules and 85 MCP tools. No agent change applies without a person until that kind has earned it.</p></div>
+</div>
+
 
 ### Problem
 
-AI features were being built ad hoc, each team wiring its own prompts, retrieval and tooling. Once Copilot moved past single-turn RAG into multi-agent execution, the harder problem stopped being *"can it answer?"* and became *"why did it answer that, and how do we know it got better?"* — unanswerable without per-step visibility into every agent run.
+A two-founder company runs on mail, meetings, a CRM and the books, and the work falls between them. A commitment made in a thread becomes nobody's task; the context behind a deal lives in one founder's head; the same question gets answered twice. The obvious fix, "put an AI on the inbox", fails in a predictable way: an agent that can read untrusted mail *and* act on it is one well-crafted email away from doing something nobody asked for. The real problem was building something agents can do most of the work in **without ever being the last word**.
 
 ### Solution & Architecture
 
-- Built the **internal AI platform** every AI feature at Chargebee now runs on — shared agent runtime, tool contracts, retrieval and model access.  
-- Built **Backstage**, the control plane for **managing and evaluating AI interactions**.  
-- **Full interaction traces**: user query → each assistant turn → every agent invoked, with **per-step latency** captured end to end.  
-- **Skill/agent registry**, so product teams register capabilities against the platform instead of forking Copilot.  
-- **Evaluation** over recorded real interactions, so behaviour changes are measured rather than eyeballed. Every LLM and human interaction is reviewable, with **random human sampling and an LLM judge** scoring quality — the mechanism that makes agent regressions visible before customers find them.
+Three services in one TypeScript monorepo, sharing no tables. They talk only through **tools** (served over HTTP and MCP) and **ordered event feeds**, so any one of them can be replaced or opened to another agent without touching the others.
+
+- **Ops** runs the work: tasks with actions and dependencies, drafts, approvals, comments, and synced copies of the systems of record (CRM, books, calendar). It is deterministic and transactional, and calls no model.
+- **The Agent** thinks and proposes. A **reader** triages every input, a **worker** carries tasks forward, and a **reviewer** learns from corrections. Sessions run on **Claude Managed Agents** behind our own runtime interface, with all work as durable **DBOS** jobs.
+- **The Brain** remembers. A fact ledger in one SQLite file: entities, bitemporal facts that each cite the episode and quote they came from, corrections, rules and skills, with hybrid search. It is replicated continuously to S3.
+
+Every input (mail, calendar, meeting notes, a quick add) and every action (an approval, an edit, an undo) is an event, and every event reaches the Brain. That is what lets it learn from what people actually do, not from what they say they do.
+
+```mermaid
+flowchart TB
+  SRC["Mail · calendar · meetings<br/>CRM · books"]
+  OPS["<b>Ops</b><br/>tasks · drafts · policy gate<br/>no model calls"]
+  AG["<b>Agent</b><br/>reader · worker · reviewer<br/>proposes only"]
+  BR["<b>Brain</b><br/>facts with evidence<br/>rules · search"]
+  P["<b>A person</b><br/>approves, edits or rejects"]
+  MCP["Claude Code · any MCP client<br/>OAuth, member's own role"]
+
+  SRC --> OPS
+  OPS <-->|"events ↓ · proposals ↑"| AG
+  OPS -->|"every event"| BR
+  AG <-->|"search · facts"| BR
+  OPS -->|"Needs you"| P
+  MCP -->|"same tools"| OPS
+```
+
+### Agents propose; policy or a person disposes
+
+Every agent write, whether a whole changeset or a single tool call, goes through **one gate**, so shadowing, approval and undo have exactly one path. Each kind of change sits on a **trust ladder** that an admin sets, recorded with who and when:
+
+- **Never** — deleting or merging records, credentials, anything that moves money.
+- **Recorded only** — what would have happened is logged, nothing changes.
+- **Always ask** — a person accepts, edits or rejects it from one queue.
+- **On its own, with undo** — earned only on evidence: the page suggests raising a kind after three agreeing human decisions in a row, and a person still makes the call.
+
+Some kinds are **fixed and can't be raised**, from the UI or over MCP: mail to anyone outside the company and any change to the CRM are always drafts a person approves. Every accept and reject is training data: it feeds an **agreement report** per kind, which is the evidence an admin reads before granting more autonomy.
+
+### Every action is a tool
+
+**Every action a person can take in the UI is also an MCP tool** (85 today), served behind OAuth 2.1 and scoped to the signed-in member's own role. A founder's Claude Code works the same queue, with the same permissions and the same audit trail, as the founder does in the browser. A build-time **parity guard** fails any new UI command that ships without its tool, so the two surfaces can't drift apart.
+
+### Scale & Impact
+
+- **From design to a 100+-module system in about three weeks**, with 3,000+ tests, built test-first by parallel Claude Code agents, with several releases a day at its peak. A first version ran the company through November.
+- Built the way Aatra builds for clients: each agent works in its own git worktree with its own test database, and nothing merges until the full local gate passes.
+- One **cost gate** is the only door to any model: an allowlist, per-day budget caps and a cost log, so a runaway loop costs a few dollars, not a few hundred.
+- **Provider-neutral ports** for mail, calendar and the agent runtime, each with a conformance suite, so a vendor is one adapter, not a rewrite.
+
+### Notable Challenge — inbound content is hostile
+
+The reader has to read every inbound mail, and any mail can carry instructions. Telling the agent to ignore them doesn't hold: a prompt is a request, not a boundary.
+
+The defence isn't a better prompt; it's **capability**:
+
+- **The agent that reads mail can't reach the outside world.** It has no way to send an email, call a website or write to the CRM; its only tool is "suggest a change inside Aatra OS". Even if a mail tricks it, there is nothing it can send. And it can't create a draft for someone else to send, because each agent's allowed actions are a fixed list in code that no prompt can change.
+- **Facts from untrusted sources start as *proposed*** and can never become rules.
+- **Text a member's own AI client writes into a task is fenced like mail** when another agent reads it, because that client may be passing on something it read elsewhere.
+
+The lesson: limit what a role *can do*, not what it's *told to do*. A successful prompt injection can then, at worst, produce a suggestion a person rejects.
+
+### Role
+
+- **Architect and lead builder**: the three-service design, the policy gate and trust ladder, the Brain's fact model, MCP parity and the security model.
+- Ran the build as a coordinator of parallel agent lanes: module specs, reviews, merge order, releases and production checks.
+
+---
+
+## 2. Chargebee AI Platform & Backstage
+
+*Apr 2025 – Dec 2026 · AI Platform team*
+
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>The shared runtime every AI feature at Chargebee runs on, plus Backstage to trace and evaluate every agent.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Architect and builder of the platform, its agent primitives and Backstage.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>Six product teams build on it; the MCP server runs on 100+ live sites; its primitives now ship as arc, in early access.</p></div>
+</div>
+
+
+### Problem
+
+AI features were being built ad hoc, each team wiring its own prompts, retrieval and tooling. Once Copilot moved past single-turn RAG into multi-agent execution, the harder problem stopped being *"can it answer?"* and became *"why did it answer that, and how do we know it got better?"* — unanswerable without per-step visibility into every agent run. And agents that could act needed to propose, wait for a person and be reviewed, not just chat.
+
+### Solution & Architecture
+
+- Built the **internal AI platform**: shared agent runtime, tool contracts, retrieval and model access.  
+- Designed the **agent primitives** every agent is built from (below).  
+- Built a **skill and agent registry**, so product teams register capabilities against the platform instead of forking Copilot.  
+- Built **Backstage**, the control plane for **managing and evaluating AI interactions**:
+  - **full interaction traces**: user query → each assistant turn → every agent invoked, with **per-step latency** captured end to end;
+  - **evaluation over recorded real interactions**, so behaviour changes are measured rather than eyeballed.
+
+### The primitives agents work with
+
+A chat transcript is a poor unit of work: it can't be paused for days, reviewed field by field, or handed to a person. So the platform gives every agent the same small set of durable primitives, and every product team builds on those instead of inventing its own:
+
+- **Tasks.** Every agent run is a persisted task that holds its state, its transcript and its outputs; sub-agents run as child tasks. A run advances as a chain of short jobs that park in a wait state, so it survives restarts and can wait minutes or days for a model, a tool, another agent or a person, then resume from the database. Agents also create and work **human task items**, with actions and dependencies, in Billing Desk.
+- **Drafts.** Any write an agent wants to make, whether a tool call or an API call, can be held as a draft instead of executed: a proposed change with **revisions**, **per-field comments** and **citations** to the evidence behind it. A person reviews it and executes it, and the approved draft runs through the same single tool-execution path as everything else.
+- **Execution policy per tool.** Each tool is set to run automatically, ask before running, or always draft. Merchants choose this per tool for their own custom agents.
+- **Artifacts.** Structured, schema-validated working data that an agent builds on its task, with record types acting like tables. Every change streams to the UI as it happens, and post-change hooks can validate or react to it, so an agent produces a reviewable result rather than a wall of text.
+- **Human in the loop as a first-class wait.** An approval, a form or a browser-side action is saved as a request with an expiry; the task parks until a person answers, then picks up exactly where it stopped. People can also **steer** a running agent mid-run without starting over.
+- **Skills, triggers and schedules.** Instruction packs load on demand instead of bloating every prompt, and agents can start from an event (an inbound email, a Slack message) or on a schedule, not only from a chat.
+
+These are what turned one assistant into a platform. A new agent is mostly configuration that composes them, and review, approval and audit come for free.
 
 ### From internal platform to external product
 
@@ -49,25 +153,41 @@ That sequence is why six product teams now build on it. The technical work bough
 
 ### Scale & Impact
 
-- The platform is the **substrate for AI across Chargebee** — Copilot and downstream AI features build on it.  
 - **Six product teams** — support, onboarding, billing, integrations, receivables and docs — ship their own skills **without going through my team**, which is what unblocked Copilot's coverage growth.  
+- Agent work runs on its own job system at **over a million jobs a day**, kept apart from core billing so a slow model provider can never delay renewals.  
 - **Published to the Claude marketplace**, and adoption has been entirely organic — no outbound push. It reached **90+ live sites within weeks of rollout**, growing 125% week over week, and runs on **100+ live sites** today.  
 - Agent behaviour became **debuggable**: a slow or wrong answer resolves to a specific agent and step.
+
+### Where it went: arc
+
+The same primitives are the foundation of **[arc](https://witharc.ai/)**, Chargebee's "obsessively deliberate agents for finance operations", now in **early access**. arc names drafts, tasks, comments and citations as its agent primitives, so agents propose and people commit, every extracted field is traced to its source, and every proposal, decision and commit is logged. **Agent Studio**, where merchants build their own agents with orchestration, evals, tracing and tool access, sits on the same runtime. I'm on arc's core team and helped architect it.
 
 ### Notable Challenge — one URL, three regions
 
 Marketplace listings accept a single MCP URL. We run region-specific endpoints (`mcp.chargebee.com`, `mcp.eu.`, `mcp.au.`) for data residency, so satisfying a single-URL registration without breaking regional isolation was a genuine constraint rather than a configuration detail.
 
+The answer was to make the public URL a **global entry point that only decides where you belong**. A client connects to the one listed URL and signs in through OAuth; at sign-in we resolve which region the merchant's account lives in, and the token is issued for that region. From then on every tool call goes to the merchant's regional endpoint, so customer data is only ever served from its own region and never passes through another one.
+
+The lesson: data residency belongs in the identity step, not the network layer. Once sign-in knows the region, one public URL and three isolated regions stop being in conflict.
+
 ### Role
 
-- **Architect and builder** of both the platform and Backstage.  
-- Set the agent/skill contract other teams build against.
+- **Architect and builder** of the platform and its agent primitives, and of Backstage.  
+- Set the agent/skill contract other teams build against.  
+- On **arc's** core team; helped architect it.
 
 ---
 
-## 2. Chargebee Copilot – Autonomous Agent System
+## 3. Chargebee Copilot – Autonomous Agent System
 
-*Nov 2024 – present · GA Feb 2025 · AI Platform team*
+*Nov 2024 – Dec 2026 · GA Feb 2025 · AI Platform team*
+
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>An autonomous agent-to-agent system that resolves billing support queries inside every Chargebee app.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Tech lead of a 3-person team, owning it end to end.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>30% fewer tickets, 50% faster first response; resolves L2+ tickets on its own at ~5,000 queries a day.</p></div>
+</div>
+
 
 ### Problem
 
@@ -141,11 +261,16 @@ flowchart TB
 
 ---
 
-## 3. AI-First Accounts Receivable
+## 4. AI-First Accounts Receivable
 
-*Apr 2026 – present · Billing Desk, which I own*
+*Apr 2026 – Dec 2026 · Billing Desk, which I owned*
 
-> **Status: shipping in stages.** The dashboard is live for all customers; dunning automation and the collector queue are rolling out to production sites. Newer surfaces are still in build.
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>Billing Desk, a new AI-first receivables product: dashboard, dunning automation and a collector queue.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Led the architecture and delivery of the vertical, end to end.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>Dashboard live for all customers; dunning and the collector queue rolling out; the receivables agent ships in arc.</p></div>
+</div>
+
 
 ### Problem
 
@@ -203,20 +328,31 @@ Supporting a real inbox means mapping an inbound reply back to the message that 
 
 So the threading model has to be **provider-agnostic** rather than relying on a header we can't guarantee. That, rather than the UI, is the real design problem in this area.
 
+### Part of arc
+
+The receivables work is one of the first agents in **[arc](https://witharc.ai/)**, now in early access. The **receivables agent** watches the inbox, surfaces promises to pay, triages every unpaid invoice, and drafts replies for the AR team to review, with the usage breakdown, payment history and signed terms in front of the reviewer. It runs on the platform's draft-and-approve primitives, so nothing goes to a customer without a person.
+
 ### Why this sits with me
 
 It's the intersection of the two things I've spent the most time on: **deep AR and billing domain expertise** from years of NetSuite and ERP integration work, and the **agent platform** I built. The domain knowledge is what makes the automation correct; the platform is what makes it shippable.
 
 ### Role
 
-- **Leading the architecture and delivery** of the vertical, end to end.  
+- **Led the architecture and delivery** of the vertical, end to end.  
 - Owned the sync engine, sequence framework, notification integration and metrics APIs.
 
 ---
 
-## 4. Chargebee Jobs Framework – Distributed Job Processing
+## 5. Chargebee Jobs Framework – Distributed Job Processing
 
 *Late 2021 – early 2022 · Core Platform team*
+
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>The DB-driven job framework Chargebee&#8217;s core billing runs on, with no Kafka or SQS in the path.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Tech lead alongside the architect.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>40M+ jobs a day, average under 1.5s; later 40–60% less queue wait, and a separate 1M+/day job system for agents.</p></div>
+</div>
+
 
 ### Problem
 
@@ -297,9 +433,16 @@ flowchart LR
 
 ---
 
-## 5. Catalyst Sync Framework – Unified Integration Platform
+## 6. Catalyst Sync Framework – Unified Integration Platform
 
 *2020 · Integrations team*
+
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>A config-driven integration engine: the sync is written once, and each connector supplies only what is unique to it.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Core contributor and tech lead.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>~10 connectors on one engine, 80% less effort per new connector, 90k records a minute.</p></div>
+</div>
+
 
 ### Problem
 
@@ -362,7 +505,13 @@ flowchart TB
 
 ---
 
-## 6. Revmonk – Startup (Lead Intelligence Platform)
+## 7. Revmonk – Startup (Lead Intelligence Platform)
+
+<div class="cs-summary">
+  <div><span class="cs-summary__label">What it is</span><p>A real-time lead intelligence and outreach platform for sales teams.</p></div>
+  <div><span class="cs-summary__label">My role</span><p>Co-founder and sole engineer.</p></div>
+  <div><span class="cs-summary__label">Result</span><p>50+ trial users and 2 paying customers; sunset on operating cost.</p></div>
+</div>
 
 ### Problem
 

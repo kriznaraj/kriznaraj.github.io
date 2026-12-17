@@ -1,24 +1,49 @@
 eyebrow: Experience
-title: 13+ years, three companies
+title: 13+ years, from billing platforms to AI agents
 
 roles:
-  - title: Staff Engineer
-    org: Chargebee
-    period: Sep 2017 &ndash; Present
+  - title: Co-founder &amp; CTO
+    org: Aatra
+    period: Aug 2026 &ndash; Present
     location: Chennai, India
     current: true
+    bullets:
+      - >-
+        <strong>Lead AI consulting and delivery for tech organisations</strong> &mdash;
+        finding where agents pay off, architecture and security reviews of client AI
+        systems, and production builds shipped in weeks on Claude, MCP and DBOS.
+      - >-
+        <strong>Architected and built Aatra OS</strong>, the agent-run operating system
+        the company works in: one triage pipeline from mail and meetings into durable
+        tasks, agents that draft while people approve, a company Brain (fact ledger with
+        hybrid search), and every UI action exposed as an MCP tool under the
+        member&rsquo;s own role. TypeScript, Next.js, Postgres, DBOS, Claude Managed Agents.
+      - >-
+        <strong>Build and release Aatra&rsquo;s open-source agent tooling</strong>,
+        including Claude Code tools for usage tracking and secret protection.
+
+  - title: Staff Engineer
+    org: Chargebee
+    period: Sep 2017 &ndash; Dec 2026
+    location: Chennai, India
     bullets:
       - >-
         <strong>Set technical direction across the AI org</strong>, architecting for an
         <strong>8-engineer platform team</strong> (4 senior, 4 junior). Six product teams
         &mdash; support, onboarding, billing, integrations, receivables and docs &mdash;
-        build on what we ship. Own <strong>Receivables end to end</strong> with a team of
+        build on what we shipped. Owned <strong>Receivables end to end</strong> with a team of
         four.
       - >-
-        <strong>Built Chargebee&rsquo;s AI agents platform and Backstage</strong>, the
-        control plane for managing, evaluating and observing every agent in production
-        &mdash; per-step traces, latency and token-consumption monitoring, evals over
+        <strong>Built Chargebee&rsquo;s AI agents platform and Backstage</strong>: durable
+        agent primitives (tasks, drafts with revisions, comments and citations, artifacts,
+        human-in-the-loop waits) and the control plane for managing, evaluating and
+        observing every agent in production &mdash; per-step traces, latency and token-consumption monitoring, evals over
         recorded interactions, and role-based admin actions.
+      - >-
+        <strong>Core team member and co-architect of <a href="https://witharc.ai/" target="_blank" rel="noopener">arc</a></strong>,
+        Chargebee&rsquo;s deliberate agents for finance operations (early access), built
+        on those primitives: agents propose, people commit, and every field cites its
+        source. Includes the receivables agent from Billing Desk.
       - >-
         <strong>Took the platform external as an MCP server</strong>, published in the
         Claude marketplace and secured with OAuth 2.0 &mdash; pre-registration, refresh
@@ -26,12 +51,12 @@ roles:
         user/API/IP rate limiting. Adopted organically by <strong>100+ live sites</strong>,
         with merchants composing custom MCP servers from our toolsets.
       - >-
-        <strong>Architected and own Chargebee Copilot</strong>, evolving it from a RAG
+        <strong>Architected and owned Chargebee Copilot</strong>, evolving it from a RAG
         assistant into a fully autonomous A2A agent system that resolves L2+ support
         queries without human involvement. Decoupled Copilot Skills from MCP servers and
         moved permissions onto user RBAC so any team can contribute skills.
       - >-
-        <strong>Leading Billing Desk, an AI-first receivables product</strong> &mdash;
+        <strong>Led Billing Desk, an AI-first receivables product</strong> &mdash;
         dunning sequence automation on a generic workflow executor, a collector queue
         backed by Kafka event sync with reconciliation and retry, and precomputed
         aggregates that keep list pages off expensive runtime queries.

@@ -1,16 +1,19 @@
 name: Krishnaraj Venkatesan
-job_title: Staff Engineer
-company: Chargebee
-status_badge: Staff Engineer at Chargebee
+job_title: Co-founder & CTO
+company: Aatra
+status_badge: Co-founder &amp; CTO at Aatra &middot; ex-Staff Engineer, Chargebee
 city: Chennai
 country_code: IN
-email: krishnarajsiva@gmail.com
+email: krishnaraj@aatra.ai
+# Personal address, shown on the résumé page only.
+resume_email: krishnarajsiva@gmail.com
 resume_url: /resume/
 case_studies_url: /case-studies/
 
 links:
   linkedin: https://linkedin.com/in/kriznaraj
   github: https://github.com/kriznaraj
+  aatra: https://aatra.ai
 
 nav:
   - { label: Now,        href: "#now" }
@@ -21,20 +24,23 @@ nav:
 
 # Rendered as raw HTML.
 intro_html: >-
-  I build <strong>AI platforms</strong>, <strong>distributed systems</strong> and the
+  I co-founded <strong><a href="https://aatra.ai" target="_blank" rel="noopener">Aatra</a></strong>,
+  a studio that <strong>runs on its own AI agents</strong>, doing <strong>AI consulting for
+  tech organisations</strong> and building software in weeks. Before that, 9 years
+  at Chargebee building <strong>AI platforms</strong>, <strong>distributed systems</strong> and the
   <strong>billing infrastructure</strong> underneath them &mdash; from a job framework
   running tens of millions of operations a day, to the autonomous agent platform that
   resolves Chargebee&rsquo;s L2+ support queries and now ships to merchants as an
   MCP server.
 
 scope_html: >-
-  I set technical direction across Chargebee&rsquo;s AI org and architect for its
+  At Chargebee I set technical direction across the AI org and architected for its
   <strong>8-engineer platform team</strong>. Six product teams &mdash; support,
-  onboarding, billing, integrations, receivables and docs &mdash; build on what we ship.
-  I also own <strong>Receivables end to end</strong> with a team of four, working toward
-  a fully autonomous collections agent.
+  onboarding, billing, integrations, receivables and docs &mdash; build on what we
+  shipped. I also owned <strong>Receivables end to end</strong> with a team of four.
 
 meta:
+  - Co-founder, Aatra
   - Chennai, India
   - 13+ years in engineering
   - Ex-Founder, Revmonk
@@ -50,8 +56,9 @@ stats:
     label: Product teams building on the AI platform
 
 contact_html: >-
-  I&rsquo;m open to <strong>Principal and Staff+ engineering roles</strong> where the
-  work is platform architecture, AI systems and developer infrastructure at scale.
+  Alongside Aatra, I take on a small number of <strong>freelance AI engagements</strong>
+  &mdash; AI agents, MCP servers, RAG, evals and architecture reviews. For a larger
+  build, talk to us at <a href="https://aatra.ai" target="_blank" rel="noopener">Aatra</a>.
 
 contact_secondary_html: >-
   I also enjoy <strong>mentoring engineers</strong> moving into platform and AI work,

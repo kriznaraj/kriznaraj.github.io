@@ -8,7 +8,7 @@ lede_html: >-
 cards:
   - kicker: "Platform engineering · 2021–22"
     title: Distributed Jobs Framework
-    url: "/case-studies/#4-chargebee-jobs-framework--distributed-job-processing"
+    url: "/case-studies/#5-chargebee-jobs-framework--distributed-job-processing"
     paragraphs:
       - >-
         The job framework <strong>Chargebee&rsquo;s core billing runs on</strong> &mdash; subscriptions, invoicing, renewals and dunning &mdash; at <strong>40M+ jobs/day</strong>, with
@@ -22,7 +22,7 @@ cards:
 
   - kicker: "Integration platform · 2020"
     title: Catalyst Sync Framework
-    url: "/case-studies/#5-catalyst-sync-framework--unified-integration-platform"
+    url: "/case-studies/#6-catalyst-sync-framework--unified-integration-platform"
     paragraphs:
       - >-
         A plugin-based integration platform that standardised data flow to NetSuite,
@@ -44,14 +44,16 @@ side_title: Outside work
 side_lede: Things I build on my own time.
 
 side:
-  - kicker: "Product · private beta"
+  - kicker: "Open source · AGPL"
     title: Illam
+    url: "https://github.com/kriznaraj/illam"
+    external: true
     paragraphs:
       - >-
-        A home management app, built and shipped end-to-end at
-        <strong>illam.co.in</strong> &mdash; expense management, investment tracking, and
-        a home of record for important documents, reminders and events. Currently in
-        private beta behind sign-in.
+        Self-hostable household finance for Indian families &mdash; expenses, a bank-mail
+        inbox, statement readers and net worth, with Claude for categorisation. Next.js
+        and Postgres, one <code>docker compose up</code>. Hosted at
+        <strong>illam.co.in</strong>.
 
   - kicker: "Pro bono · NGO"
     title: BumbleB

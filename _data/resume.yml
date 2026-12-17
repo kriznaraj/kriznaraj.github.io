@@ -4,14 +4,16 @@
 headline: AI Platforms &amp; Distributed Systems
 
 summary: >-
-  Staff Engineer with 13+ years building AI platforms, distributed systems and billing
-  infrastructure. I set technical direction across Chargebee&rsquo;s AI org and architect
-  for its 8-engineer platform team, with six product teams building on what we ship.
+  Co-founder &amp; CTO of Aatra (since Aug 2026), shipping production AI agents for
+  client teams and architect of Aatra OS, the agent-run platform the company works in. Before that, Staff Engineer at Chargebee; 13+ years building AI platforms, distributed systems and billing
+  infrastructure. Set technical direction across Chargebee&rsquo;s AI org and architected
+  for its 8-engineer platform team, with six product teams building on what we shipped.
   Architect of Chargebee Copilot &mdash; now a fully autonomous agent system resolving
   L2+ support tickets &mdash; and of the MCP server that took the platform to merchants,
   adopted by 100+ live sites. Earlier, architected a job framework running
-  40M+ jobs/day, which Chargebee&rsquo;s core billing still runs on. Currently own Billing
-  Desk, an AI-first receivables product.
+  40M+ jobs/day, which Chargebee&rsquo;s core billing still runs on. Led Billing
+  Desk, an AI-first receivables product, and co-architected arc, Chargebee&rsquo;s
+  deliberate agents for finance operations.
 
 stack: >-
   Java, Spring Boot, Python, Node.js, React &middot; LangGraph, LangChain, MCP, RAG,
@@ -21,8 +23,11 @@ stack: >-
 
 projects:
   - >-
-    <b>Illam</b> &mdash; home management app (expenses, investments, documents and
-    reminders), built and shipped end-to-end; in private beta at illam.co.in.
+    <b>Aatra open source</b> &mdash; claude-code-usage-meter and claude-code-secret-guard,
+    MIT-licensed Claude Code tools; github.com/aatra-ai.
+  - >-
+    <b>Illam</b> &mdash; open-source (AGPL), self-hostable household finance app;
+    github.com/kriznaraj/illam, hosted at illam.co.in.
   - >-
     <b>BumbleB</b> &mdash; operations app built pro bono for an NGO: task and employee
     management, teaching and project coordination.
